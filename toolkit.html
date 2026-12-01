@@ -250,9 +250,13 @@ function calculateProjection() {
     let bal = debts[i].balance;
     let paidOffMonth = null;
     const months = [];
+    const monthlyRate = (debts[i].rate || 0) / 100 / 12;
     for (let m = 0; m < 12; m++) {
-      const payment = debts[i].minimum + (i === 0 ? totalExtra : 0);
-      bal = Math.max(0, bal - payment);
+      if (bal > 0) {
+        bal = bal * (1 + monthlyRate); // add interest
+        const payment = debts[i].minimum + (i === 0 ? totalExtra : 0);
+        bal = Math.max(0, bal - payment);
+      }
       months.push(bal);
       if (bal === 0 && paidOffMonth === null) paidOffMonth = m + 1;
     }
