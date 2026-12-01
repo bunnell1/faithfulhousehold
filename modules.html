@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Start Here — Grace & Truth Steward</title>
+<link rel="stylesheet" href="app.css">
+<style>
+.module-list { display: grid; gap: 1rem; margin-top: 1.5rem; }
+.module-card { background: var(--card); border: 1px solid var(--line); border-radius: .75rem; padding: 1.15rem 1.25rem; cursor: pointer; }
+.module-card:hover { border-color: var(--copper); }
+.module-card h3 { margin: 0 0 .35rem; font-size: 1.15rem; }
+.module-card p { margin: 0; color: var(--muted); font-size: .95rem; }
+.detail { max-width: 42rem; margin: 1.5rem auto; }
+.detail.hidden { display: none; }
+.verse { background: var(--card); border-left: 3px solid var(--copper); padding: 0.8rem 1rem; margin: 1rem 0; font-family: Georgia, serif; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="index.html">
+      <span class="mark"><img src="logo.png" alt=""></span>
+      <span><span class="word">Grace & Truth</span><span class="word">Steward</span><span class="rule"></span></span>
+    </a>
+  </header>
+  <h1>Start Here</h1>
+  <p class="lede">A short path for faithful stewardship.</p>
+
+  <div id="module-list" class="module-list"></div>
+  <div id="module-detail" class="detail hidden"></div>
+</div>
+
+<script>
+const modules = [
+  {
+    id: "ownership",
+    title: "God Owns Everything",
+    summary: "The earth is the Lord's. We are stewards, not owners.",
+    content: "Everything belongs to God. We manage what He has entrusted to us. This changes how we think about income, possessions, and decisions. We do not ask, 'What do I want to do with my money?' We ask, 'What does God want me to do with what is His?'",
+    scriptures: ["Psalm 24:1", "Deuteronomy 8:17-18"],
+    homework: ["Read Psalm 24:1 and write one sentence about what it means for your household.", "Pray and name one area where you have been thinking of yourself as the owner."]
+  },
+  {
+    id: "faithfulness",
+    title: "Faithfulness Is the Standard",
+    summary: "It is required of stewards that they be found faithful.",
+    content: "The standard is not how much we have. The standard is faithfulness with what we have been given. A steward gives an account. Small amounts and large amounts are both tests of faithfulness.",
+    scriptures: ["1 Corinthians 4:2", "Luke 16:10"],
+    homework: ["Write down one small area where you can be more faithful this month.", "Pray that God would make you faithful in little things."]
+  },
+  {
+    id: "earn",
+    title: "Earn Diligently",
+    summary: "Work as unto the Lord.",
+    content: "Work is part of stewardship. Diligent earning provides for the household and creates the means to give, repay, and keep. Work is done as unto the Lord, not merely for human masters.",
+    scriptures: ["Colossians 3:23", "Proverbs 14:23"],
+    homework: ["Thank God for the ability to work.", "Name one way you can work more diligently or gratefully this week."]
+  },
+  {
+    id: "give-first",
+    title: "Give First",
+    summary: "Firstfruits come before the rest of the month.",
+    content: "Giving comes first because Scripture treats the firstfruits as the Lord's portion. The month begins with what is set apart, not with what is left. A named amount keeps the heart oriented toward the Giver.",
+    scriptures: ["Proverbs 3:9", "2 Corinthians 9:7"],
+    homework: ["Name a specific amount to give this month before other spending is decided.", "Pray over that amount."]
+  },
+  {
+    id: "owe-none",
+    title: "Owe No One",
+    summary: "The borrower is the slave of the lender.",
+    content: "Debt makes the borrower a servant of the lender. Naming the balance and the payment confronts the debt instead of leaving it vague. Extra that fits can go toward the smallest balance. When a balance reaches zero, its payment is free for the next.",
+    scriptures: ["Proverbs 22:7", "Romans 13:8"],
+    homework: ["List every debt with its balance and minimum payment.", "Name the amount that must go out this month after giving."]
+  },
+  {
+    id: "keep-wisely",
+    title: "Keep Wisely",
+    summary: "A reserve from what remains.",
+    content: "A reserve is kept from what remains after giving and what is owed. It is margin for the household, not a pile borrowed from the future. The aim is often one month of living costs.",
+    scriptures: ["Proverbs 21:20", "Proverbs 6:6-8"],
+    homework: ["Name a reserve amount to set aside this month from what remains.", "Pray for wisdom in what to keep."]
+  },
+  {
+    id: "live-content",
+    title: "Live Contentedly",
+    summary: "Contentment is found inside the boundary.",
+    content: "Living is the remainder after giving, what is owed, and a reserve. It is the boundary of the month, not the starting point for new wants. Godliness with contentment is great gain.",
+    scriptures: ["1 Timothy 6:6", "Hebrews 13:5"],
+    homework: ["Use what remains for ordinary living expenses.", "Write one sentence about contentment with what is left."]
+  }
+];
+
+function renderList() {
+  const el = document.getElementById('module-list');
+  el.innerHTML = modules.map((m, i) => `
+    <div class="module-card" onclick="showModule('${m.id}')">
+      <p class="eyebrow">0${i + 1}</p>
+      <h3>${m.title}</h3>
+      <p>${m.summary}</p>
+    </div>
+  `).join('');
+}
+
+function showModule(id) {
+  const m = modules.find(x => x.id === id);
+  if (!m) return;
+  document.getElementById('module-list').classList.add('hidden');
+  const detail = document.getElementById('module-detail');
+  detail.classList.remove('hidden');
+  const verses = m.scriptures.map(s => `<div class="verse">${s}</div>`).join('');
+  const homework = m.homework.map(h => `<li>${h}</li>`).join('');
+  detail.innerHTML = `
+    <button class="btn quiet" onclick="backToList()">← Back</button>
+    <h2>${m.title}</h2>
+    <p>${m.content}</p>
+    <h3>Scripture</h3>
+    ${verses}
+    <h3>This Week</h3>
+    <ul>${homework}</ul>
+  `;
+}
+
+function backToList() {
+  document.getElementById('module-detail').classList.add('hidden');
+  document.getElementById('module-list').classList.remove('hidden');
+}
+
+renderList();
+</script>
+</body>
+</html>
