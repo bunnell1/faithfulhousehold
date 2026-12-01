@@ -231,19 +231,29 @@ function calculateProjection() {
   // Snowball: sort by balance ascending
   const debts = rows.map(r => ({...r})).sort((a,b) => a.balance - b.balance);
   const totalExtra = debts.reduce((s,d) => s + d.extra, 0);
-  let html = '<h4>12-Month Projection (Snowball)</h4><div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font-size:0.85rem;"><thead><tr><th style="text-align:left;padding:0.3rem;">Debt</th>';
+  const now = new Date();
+  let html = '<h4>12-Month Projection (Snowball)</h4><div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font-size:0.85rem;"><thead><tr><th style="text-align:left;padding:0.3rem;">Debt</th><th style="text-align:right;padding:0.3rem;">Paid Off</th>';
   for (let m = 1; m <= 12; m++) html += `<th style="text-align:right;padding:0.3rem;">Mo ${m}</th>`;
   html += '</tr></thead><tbody>';
   
-  const balances = debts.map(d => d.balance);
   for (let i = 0; i < debts.length; i++) {
     html += `<tr><td style="padding:0.3rem;">${debts[i].name}</td>`;
     let bal = debts[i].balance;
+    let paidOffMonth = null;
+    const months = [];
     for (let m = 0; m < 12; m++) {
       const payment = debts[i].minimum + (i === 0 ? totalExtra : 0);
       bal = Math.max(0, bal - payment);
-      html += `<td style="text-align:right;padding:0.3rem;">$${bal.toFixed(0)}</td>`;
+      months.push(bal);
+      if (bal === 0 && paidOffMonth === null) paidOffMonth = m + 1;
     }
+    if (paidOffMonth) {
+      const paidDate = new Date(now.getFullYear(), now.getMonth() + paidOffMonth, 1);
+      html += `<td style="text-align:right;padding:0.3rem;">${paidDate.toLocaleDateString('en-US', {month:'short', year:'numeric'})}</td>`;
+    } else {
+      html += `<td style="text-align:right;padding:0.3rem;color:var(--muted);">—</td>`;
+    }
+    months.forEach(b => { html += `<td style="text-align:right;padding:0.3rem;">$${b.toFixed(0)}</td>`; });
     html += '</tr>';
   }
   html += '</tbody></table></div>';
