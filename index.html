@@ -82,6 +82,13 @@ html[data-theme="dark"] input, html[data-theme="dark"] textarea { background: #1
       <p class="eyebrow">A stewardship planning aid</p>
       <h1>Give first. Then keep the house in order.</h1>
       <p class="lede">One month at a time. The order does not change: Give, Owe, Keep, Live. Change the numbers and the next step changes with them.</p>
+      <div style="max-width:36rem;margin:1.2rem 0;">
+        <div style="display:flex;gap:0.5rem;">
+          <input type="text" id="home-search" placeholder="e.g. giving, debt, contentment…" style="flex:1;padding:0.7rem;border:1px solid var(--line);border-radius:0.5rem;">
+          <button class="btn solid" type="button" onclick="doHomeSearch()">Find</button>
+        </div>
+        <div id="home-results" style="margin-top:0.8rem;"></div>
+      </div>
       <div class="actions">
         <button class="btn solid" type="button" id="open-plan">Open this month</button>
         <button class="btn quiet" type="button" id="open-about">What this is, and is not</button>
@@ -239,5 +246,40 @@ html[data-theme="dark"] input, html[data-theme="dark"] textarea { background: #1
 </footer>
   <script src="app.js"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9de6e6cd333742f1872533ffae3e8719"}'></script><!-- End Cloudflare Web Analytics -->
+
+<script>
+const catalog = [
+  { type: "topic", id: "give", title: "Give", summary: "Firstfruits before the rest of the month", url: "give.html" },
+  { type: "topic", id: "owe", title: "Owe", summary: "Name the payment and confront the debt", url: "owe.html" },
+  { type: "topic", id: "keep", title: "Keep", summary: "A reserve from what remains", url: "keep.html" },
+  { type: "topic", id: "live", title: "Live", summary: "Contentment inside the boundary", url: "live.html" },
+  { type: "module", id: "ownership", title: "God Owns Everything", summary: "We are stewards, not owners", url: "modules.html" },
+  { type: "module", id: "faithfulness", title: "Faithfulness Is the Standard", summary: "Required of stewards", url: "modules.html" },
+  { type: "module", id: "earn", title: "Earn Diligently", summary: "Work as unto the Lord", url: "modules.html" },
+  { type: "module", id: "give-first", title: "Give First", summary: "Firstfruits come first", url: "modules.html" },
+  { type: "module", id: "owe-none", title: "Owe No One", summary: "The borrower is servant to the lender", url: "modules.html" },
+  { type: "module", id: "keep-wisely", title: "Keep Wisely", summary: "A reserve for the household", url: "modules.html" },
+  { type: "module", id: "live-content", title: "Live Contentedly", summary: "Contentment is great gain", url: "modules.html" },
+  { type: "tool", id: "budget", title: "Monthly Budget", summary: "Income, give, owe, keep, live", url: "toolkit.html" },
+  { type: "tool", id: "giving", title: "Giving Plan", summary: "What is set apart and where it goes", url: "toolkit.html" },
+  { type: "tool", id: "debt", title: "Debt Tracker", summary: "Balances, minimums, and extra", url: "toolkit.html" }
+];
+
+function doHomeSearch() {
+  const q = document.getElementById('home-search').value.trim().toLowerCase();
+  if (!q) return;
+  const el = document.getElementById('home-results');
+  const matches = catalog.filter(c => 
+    c.title.toLowerCase().includes(q) || c.summary.toLowerCase().includes(q)
+  ).slice(0, 5);
+  if (!matches.length) {
+    el.innerHTML = '<p>No matches. Try a different word.</p>';
+    return;
+  }
+  el.innerHTML = matches.map(m => 
+    `<p><a href="${m.url}">${m.title}</a> — ${m.summary}</p>`
+  ).join('');
+}
+</script>
 </body>
 </html>
