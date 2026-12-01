@@ -135,7 +135,8 @@ function downloadForm() {
   if (!currentTool) return;
   if (currentTool === 'debt') {
     const rows = JSON.parse(localStorage.getItem('steward-debt-rows') || '[]');
-    const blob = new Blob([JSON.stringify(rows, null, 2)], { type: 'application/json' });
+    const data = { form: 'debt', rows: rows };
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
     a.download = 'debt-tracker.json';
@@ -171,7 +172,16 @@ function uploadForm() {
     reader.onload = function(ev) {
       try {
         const data = JSON.parse(ev.target.result);
-        if (currentTool === 'debt' && Array.isArray(data)) {
+        if (data.form && data.form !== currentTool) {
+          alert('This file is for a different form (' + data.form + ').');
+          return;
+        }
+        if (currentTool === 'debt' && data.rows) {
+          localStorage.setItem('steward-debt-rows', JSON.stringify(data.rows));
+          loadDebtRows();
+          calculateProjection();
+          alert('Loaded.');
+        } else if (currentTool === 'debt' && Array.isArray(data)) {
           localStorage.setItem('steward-debt-rows', JSON.stringify(data));
           loadDebtRows();
           calculateProjection();
@@ -286,7 +296,7 @@ function calculateProjection() {
   const debts = rows.map(r => ({...r})).sort((a,b) => a.balance - b.balance);
   const totalExtra = debts.reduce((s,d) => s + d.extra, 0);
   const now = new Date();
-  let html = '<h4>12-Month Projection</h4><p style="font-size:0.8rem;color:var(--muted);margin:0 0 0.5rem;">Scroll right to see all months and the payoff date.</p><div style="overflow-x:auto;max-width:100%;"><table style="border-collapse:collapse;font-size:0.85rem;white-space:nowrap;"><thead><tr><th style="text-align:left;padding:0.3rem;">Debt</th>';
+  let html = '<h4>12-Month Projection</h4><p style="font-size:0.85rem;color:var(--copper);margin:0 0 0.5rem;font-weight:600;">← Scroll right for more months →</p><div style="overflow-x:auto;max-width:100%;"><table style="border-collapse:collapse;font-size:0.85rem;white-space:nowrap;"><thead><tr><th style="text-align:left;padding:0.3rem;">Debt</th>';
   for (let m = 1; m <= 12; m++) html += `<th style="text-align:right;padding:0.3rem;">Mo ${m}</th>`;
   html += '<th style="text-align:right;padding:0.3rem;">Est Payoff Date</th></tr></thead><tbody>';
   
