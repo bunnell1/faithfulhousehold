@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Toolkit — Grace & Truth Steward</title>
+<link rel="stylesheet" href="app.css">
+<style>
+.toolkit-list { display: grid; gap: 1rem; margin-top: 1.5rem; }
+@media (min-width: 640px) { .toolkit-list { grid-template-columns: 1fr 1fr; } }
+.tool-card { background: var(--card); border: 1px solid var(--line); border-radius: .75rem; padding: 1.15rem 1.25rem; cursor: pointer; }
+.tool-card:hover { border-color: var(--copper); }
+.tool-card h3 { margin: 0 0 .35rem; font-size: 1.2rem; }
+.tool-card p { margin: 0; color: var(--muted); font-size: .95rem; }
+.form-view { max-width: 42rem; margin: 1.5rem auto; }
+.form-view.hidden { display: none; }
+label { display: block; font-weight: 600; margin-top: 1rem; }
+input, textarea { width: 100%; padding: .7rem; border: 1px solid var(--line); border-radius: .5rem; background: var(--paper); margin-top: .3rem; }
+textarea { min-height: 80px; }
+.actions { margin-top: 1.5rem; display: flex; gap: .5rem; flex-wrap: wrap; }
+.btn { padding: .6rem 1rem; border-radius: .5rem; border: 1px solid var(--olive); background: var(--olive); color: var(--paper); cursor: pointer; }
+.btn.quiet { background: transparent; color: var(--olive); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="index.html">
+      <span class="mark"><img src="logo.png" alt=""></span>
+      <span><span class="word">Grace & Truth</span><span class="word">Steward</span><span class="rule"></span></span>
+    </a>
+  </header>
+  <h1>Toolkit</h1>
+  <p class="lede">Worksheets that stay on your device. Enter amounts, then save, download, or print.</p>
+
+  <div id="tool-list" class="toolkit-list">
+    <div class="tool-card" onclick="openTool('budget')">
+      <h3>Monthly Budget</h3>
+      <p>Income, giving, debt payments, reserve, and living expenses.</p>
+    </div>
+    <div class="tool-card" onclick="openTool('giving')">
+      <h3>Giving Plan</h3>
+      <p>Name what is set apart this month and where it goes.</p>
+    </div>
+    <div class="tool-card" onclick="openTool('debt')">
+      <h3>Debt Tracker</h3>
+      <p>List balances, minimum payments, and extra toward the smallest.</p>
+    </div>
+  </div>
+
+  <div id="form-view" class="form-view hidden">
+    <button class="btn quiet" onclick="closeTool()">← Back to tools</button>
+    <h2 id="form-title"></h2>
+    <div id="form-fields"></div>
+    <div class="actions">
+      <button class="btn" onclick="saveForm()">Save</button>
+      <button class="btn quiet" onclick="downloadForm()">Download</button>
+      <button class="btn quiet" onclick="printForm()">Print</button>
+      <button class="btn quiet" onclick="clearForm()">Clear</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const tools = {
+  budget: {
+    title: "Monthly Budget",
+    fields: [
+      { id: "income", label: "Income this month", type: "text" },
+      { id: "give", label: "Give (firstfruits)", type: "text" },
+      { id: "owe", label: "Owe (debt payments)", type: "text" },
+      { id: "keep", label: "Keep (reserve)", type: "text" },
+      { id: "live", label: "Live (remainder)", type: "text" },
+      { id: "notes", label: "Notes", type: "textarea" }
+    ]
+  },
+  giving: {
+    title: "Giving Plan",
+    fields: [
+      { id: "amount", label: "Amount set apart", type: "text" },
+      { id: "where", label: "Where it goes", type: "textarea" },
+      { id: "why", label: "Why this amount", type: "textarea" }
+    ]
+  },
+  debt: {
+    title: "Debt Tracker",
+    fields: [
+      { id: "debts", label: "Debts (name, balance, minimum)", type: "textarea" },
+      { id: "extra", label: "Extra toward smallest this month", type: "text" },
+      { id: "notes", label: "Notes", type: "textarea" }
+    ]
+  }
+};
+
+let currentTool = null;
+
+function openTool(id) {
+  currentTool = id;
+  const tool = tools[id];
+  document.getElementById('tool-list').classList.add('hidden');
+  document.getElementById('form-view').classList.remove('hidden');
+  document.getElementById('form-title').textContent = tool.title;
+  const fields = document.getElementById('form-fields');
+  fields.innerHTML = tool.fields.map(f => {
+    const saved = localStorage.getItem('steward-' + id + '-' + f.id) || '';
+    if (f.type === 'textarea') {
+      return `<label>${f.label}</label><textarea id="f-${f.id}">${saved}</textarea>`;
+    }
+    return `<label>${f.label}</label><input type="text" id="f-${f.id}" value="${saved}">`;
+  }).join('');
+}
+
+function closeTool() {
+  document.getElementById('form-view').classList.add('hidden');
+  document.getElementById('tool-list').classList.remove('hidden');
+  currentTool = null;
+}
+
+function saveForm() {
+  if (!currentTool) return;
+  tools[currentTool].fields.forEach(f => {
+    const el = document.getElementById('f-' + f.id);
+    if (el) localStorage.setItem('steward-' + currentTool + '-' + f.id, el.value);
+  });
+  alert('Saved on this device.');
+}
+
+function downloadForm() {
+  if (!currentTool) return;
+  const tool = tools[currentTool];
+  let text = tool.title + '\n\n';
+  tool.fields.forEach(f => {
+    const el = document.getElementById('f-' + f.id);
+    text += f.label + ': ' + (el ? el.value : '') + '\n';
+  });
+  const blob = new Blob([text], { type: 'text/plain' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = currentTool + '.txt';
+  a.click();
+}
+
+function printForm() {
+  window.print();
+}
+
+function clearForm() {
+  if (!currentTool || !confirm('Clear this form?')) return;
+  tools[currentTool].fields.forEach(f => {
+    const el = document.getElementById('f-' + f.id);
+    if (el) el.value = '';
+    localStorage.removeItem('steward-' + currentTool + '-' + f.id);
+  });
+}
+</script>
+</body>
+</html>
