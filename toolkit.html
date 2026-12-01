@@ -207,8 +207,8 @@ function renderDebtForm() {
   const fields = document.getElementById('form-fields');
   fields.innerHTML = `
     <p style="color:var(--muted);font-size:0.95rem;margin-bottom:1rem;">Enter each debt. The table below shows a 12-month projection using the snowball method (extra goes to the smallest balance first).</p>
-    <div style="overflow-x:auto;">
-      <table id="debt-table" style="width:100%;border-collapse:collapse;font-size:0.9rem;">
+    <div style="overflow-x:auto;max-width:100%;">
+      <table id="debt-table" style="border-collapse:collapse;font-size:0.9rem;white-space:nowrap;">
         <thead>
           <tr style="border-bottom:1px solid var(--line);">
             <th style="text-align:left;padding:0.4rem;">Name</th>
@@ -286,7 +286,7 @@ function calculateProjection() {
   const debts = rows.map(r => ({...r})).sort((a,b) => a.balance - b.balance);
   const totalExtra = debts.reduce((s,d) => s + d.extra, 0);
   const now = new Date();
-  let html = '<h4>12-Month Projection (Snowball)</h4><div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font-size:0.85rem;"><thead><tr><th style="text-align:left;padding:0.3rem;">Debt</th>';
+  let html = '<h4>12-Month Projection (Snowball)</h4><p style="font-size:0.8rem;color:var(--muted);margin:0 0 0.5rem;">Scroll right to see all months and the payoff date.</p><div style="overflow-x:auto;max-width:100%;"><table style="border-collapse:collapse;font-size:0.85rem;white-space:nowrap;"><thead><tr><th style="text-align:left;padding:0.3rem;">Debt</th>';
   for (let m = 1; m <= 12; m++) html += `<th style="text-align:right;padding:0.3rem;">Mo ${m}</th>`;
   html += '<th style="text-align:right;padding:0.3rem;">Est Payoff Date</th></tr></thead><tbody>';
   
