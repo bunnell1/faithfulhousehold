@@ -170,6 +170,7 @@ function renderDebtForm() {
             <th style="text-align:right;padding:0.4rem;">Balance</th>
             <th style="text-align:right;padding:0.4rem;">Minimum</th>
             <th style="text-align:right;padding:0.4rem;">Extra</th>
+            <th style="text-align:right;padding:0.4rem;">Rate %</th>
             <th></th>
           </tr>
         </thead>
@@ -181,14 +182,15 @@ function renderDebtForm() {
     <div style="margin-top:1.5rem;background:var(--card);border:1px solid var(--line);border-radius:0.75rem;padding:1rem;">
       <h4 style="margin:0 0 0.5rem;">Debt Paydown Strategies</h4>
       <p style="margin:0 0 0.5rem;font-size:0.9rem;"><strong>Snowball:</strong> Put extra toward the smallest balance first. When that debt is paid off, roll its payment to the next smallest. This builds momentum.</p>
-      <p style="margin:0;font-size:0.9rem;"><strong>Avalanche:</strong> Put extra toward the highest interest rate first. This saves more on interest but may take longer to see the first debt disappear.</p>
+      <p style="margin:0 0 0.5rem;font-size:0.9rem;"><strong>Avalanche:</strong> Put extra toward the highest interest rate first. This saves more on interest but may take longer to see the first debt disappear.</p>
+      <p style="margin:0;font-size:0.8rem;color:var(--muted);"><em>This is a planning aid, not financial advice. Projections are estimates and do not account for all factors. Consult a qualified advisor for decisions about debt.</em></p>
     </div>
   `;
   loadDebtRows();
   calculateProjection();
 }
 
-function addDebtRow(name='', balance='', minimum='', extra='') {
+function addDebtRow(name='', balance='', minimum='', extra='', rate='') {
   const tbody = document.getElementById('debt-rows');
   const tr = document.createElement('tr');
   tr.innerHTML = `
@@ -196,6 +198,7 @@ function addDebtRow(name='', balance='', minimum='', extra='') {
     <td><input type="number" class="debt-balance" value="${balance}" style="width:100%;text-align:right;"></td>
     <td><input type="number" class="debt-minimum" value="${minimum}" style="width:100%;text-align:right;"></td>
     <td><input type="number" class="debt-extra" value="${extra}" style="width:100%;text-align:right;"></td>
+    <td><input type="number" class="debt-rate" value="${rate}" step="0.1" style="width:100%;text-align:right;"></td>
     <td><button class="btn quiet" onclick="this.closest('tr').remove();calculateProjection();" style="padding:0.3rem 0.5rem;">✕</button></td>
   `;
   tbody.appendChild(tr);
@@ -206,7 +209,7 @@ function loadDebtRows() {
   const saved = localStorage.getItem('steward-debt-rows');
   const rows = saved ? JSON.parse(saved) : [{}, {}, {}];
   document.getElementById('debt-rows').innerHTML = '';
-  rows.forEach(r => addDebtRow(r.name||'', r.balance||'', r.minimum||'', r.extra||''));
+  rows.forEach(r => addDebtRow(r.name||'', r.balance||'', r.minimum||'', r.extra||'', r.rate||''));
 }
 
 function calculateProjection() {
