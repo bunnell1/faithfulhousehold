@@ -121,7 +121,7 @@ function showModule(id) {
   document.getElementById('module-list').classList.add('hidden');
   const detail = document.getElementById('module-detail');
   detail.classList.remove('hidden');
-  const verses = m.scriptures.map(s => `<div class="verse">${s}</div>`).join('');
+  const verses = m.scriptures.map(s => `<div class="verse"><a href="#" class="verse-link" data-ref="${s}">${s}</a></div>`).join('');
   const homework = m.homework.map(h => `<li>${h}</li>`).join('');
   const idx = modules.findIndex(x => x.id === id);
   const next = idx < modules.length - 1 ? modules[idx + 1] : null;
@@ -185,6 +185,57 @@ renderList();
   if (saved) document.documentElement.setAttribute('data-theme', saved);
   icon();
 })();
+</script>
+
+<div id="verse-tip" style="display:none;position:fixed;max-width:320px;background:#FFFCF8;color:#1C1C1C;border:1px solid #e0d6c6;border-left:3px solid #8d4e2b;border-radius:8px;padding:0.7rem 0.9rem;box-shadow:0 8px 24px rgba(0,0,0,0.12);z-index:1000;font-size:0.9rem;line-height:1.4;"></div>
+<script>
+const verseCache = {};
+const ESV_TOKEN = 'ac58562b92f736c651dad88a83c98661ac1887ea';
+
+function setupVerseLinks() {
+  document.querySelectorAll('.verse-link').forEach(el => {
+    el.addEventListener('mouseenter', async (e) => {
+      const tip = document.getElementById('verse-tip');
+      const ref = el.dataset.ref;
+      tip.style.display = 'block';
+      tip.style.left = (e.clientX + 12) + 'px';
+      tip.style.top = (e.clientY + 12) + 'px';
+      if (verseCache[ref]) {
+        tip.textContent = verseCache[ref];
+        return;
+      }
+      tip.textContent = 'Loading…';
+      try {
+        const url = 'https://api.esv.org/v3/passage/text/?q=' + encodeURIComponent(ref) + '&include-headings=false&include-footnotes=false&include-verse-numbers=false&include-short-copyright=false&include-passage-references=false';
+        const res = await fetch(url, { headers: { Authorization: 'Token ' + ESV_TOKEN } });
+        const data = await res.json();
+        const text = (data.passages && data.passages[0]) || 'Passage not found.';
+        verseCache[ref] = text;
+        tip.textContent = text;
+      } catch (err) {
+        tip.textContent = 'Could not load verse.';
+      }
+    });
+    el.addEventListener('mousemove', (e) => {
+      const tip = document.getElementById('verse-tip');
+      tip.style.left = (e.clientX + 12) + 'px';
+      tip.style.top = (e.clientY + 12) + 'px';
+    });
+    el.addEventListener('mouseleave', () => {
+      document.getElementById('verse-tip').style.display = 'none';
+    });
+    el.addEventListener('click', (e) => {
+      e.preventDefault();
+      window.open('https://www.esv.org/' + encodeURIComponent(el.dataset.ref), '_blank');
+    });
+  });
+}
+
+const origShowModule = showModule;
+showModule = function(id) {
+  origShowModule(id);
+  setTimeout(setupVerseLinks, 50);
+};
 </script>
 </body>
 </html>
