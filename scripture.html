@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scripture — Grace & Truth Steward</title>
+<link rel="stylesheet" href="app.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+.search-row { display: flex; gap: 0.5rem; max-width: 36rem; margin: 1.5rem 0; }
+.search-row input { flex: 1; padding: 0.7rem; border: 1px solid var(--line); border-radius: 0.5rem; }
+.verse-result { margin-top: 1rem; }
+.verse-block { background: var(--card); border-left: 3px solid var(--copper); padding: 0.8rem 1rem; margin: 0.8rem 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="index.html">
+      <span class="mark"><img src="logo.png" alt=""></span>
+      <span><span class="word">Grace & Truth</span><span class="word">Steward</span><span class="rule"></span></span>
+    </a>
+  </header>
+  <h1>Scripture Lookup</h1>
+  <p class="lede">Enter a reference or a phrase.</p>
+  <div class="search-row">
+    <input type="text" id="verse-search" placeholder="e.g. Proverbs 3:9 or firstfruits">
+    <button class="btn solid" onclick="lookupVerse()">Look up</button>
+  </div>
+  <div id="verse-result" class="verse-result"></div>
+  <p class="hint" style="margin-top:1.5rem;">Scripture quotations are from the ESV® Bible. Used by permission. All rights reserved.</p>
+</div>
+<script>
+const SUPABASE_URL = 'https://nvxtvwdvvzhbsvbpnlgz.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_U511agudgV1tcFiEIIGbFg_EPDltBn3';
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+async function lookupVerse() {
+  const q = document.getElementById('verse-search').value.trim();
+  if (!q) return;
+  const el = document.getElementById('verse-result');
+  el.innerHTML = 'Looking up…';
+  try {
+    const { data, error } = await sb.functions.invoke('passage', { body: { q } });
+    if (error) {
+      el.innerHTML = 'Could not look up: ' + (error.message || 'error');
+      return;
+    }
+    if (data && data.passages && data.passages.length) {
+      el.innerHTML = data.passages.map(p => `<div class="verse-block"><strong>${p.ref}</strong><p>${p.text || ''}</p></div>`).join('');
+      return;
+    }
+    el.innerHTML = 'No passage found.';
+  } catch (e) {
+    el.innerHTML = 'Could not look up.';
+  }
+}
+</script>
+</body>
+</html>
