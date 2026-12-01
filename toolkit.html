@@ -212,6 +212,14 @@ function loadDebtRows() {
   rows.forEach(r => addDebtRow(r.name||'', r.balance||'', r.minimum||'', r.extra||'', r.rate||''));
 }
 
+function monthsToPayoff(balance, payment, annualRate) {
+  if (payment <= 0 || balance <= 0) return null;
+  const monthlyRate = annualRate / 100 / 12;
+  if (monthlyRate === 0) return Math.ceil(balance / payment);
+  if (payment <= balance * monthlyRate) return null; // payment doesn't cover interest
+  return Math.ceil(Math.log(payment / (payment - balance * monthlyRate)) / Math.log(1 + monthlyRate));
+}
+
 function calculateProjection() {
   const rows = [];
   document.querySelectorAll('#debt-rows tr').forEach(tr => {
@@ -219,9 +227,10 @@ function calculateProjection() {
     const balance = parseFloat(tr.querySelector('.debt-balance').value) || 0;
     const minimum = parseFloat(tr.querySelector('.debt-minimum').value) || 0;
     const extra = parseFloat(tr.querySelector('.debt-extra').value) || 0;
-    if (name && balance > 0) rows.push({ name, balance, minimum, extra });
+    const rate = parseFloat(tr.querySelector('.debt-rate').value) || 0;
+    if (name && balance > 0) rows.push({ name, balance, minimum, extra, rate });
   });
-  localStorage.setItem('steward-debt-rows', JSON.stringify(rows.map(r => ({name:r.name, balance:r.balance, minimum:r.minimum, extra:r.extra}))));
+  localStorage.setItem('steward-debt-rows', JSON.stringify(rows.map(r => ({name:r.name, balance:r.balance, minimum:r.minimum, extra:r.extra, rate:r.rate}))));
   
   if (!rows.length) {
     document.getElementById('debt-projection').innerHTML = '';
@@ -247,8 +256,10 @@ function calculateProjection() {
       months.push(bal);
       if (bal === 0 && paidOffMonth === null) paidOffMonth = m + 1;
     }
-    if (paidOffMonth) {
-      const paidDate = new Date(now.getFullYear(), now.getMonth() + paidOffMonth, 1);
+    const totalPayment = debts[i].minimum + debts[i].extra;
+    const months = monthsToPayoff(debts[i].balance, totalPayment, debts[i].rate);
+    if (months) {
+      const paidDate = new Date(now.getFullYear(), now.getMonth() + months, 1);
       html += `<td style="text-align:right;padding:0.3rem;">${paidDate.toLocaleDateString('en-US', {month:'short', year:'numeric'})}</td>`;
     } else {
       html += `<td style="text-align:right;padding:0.3rem;color:var(--muted);">—</td>`;
