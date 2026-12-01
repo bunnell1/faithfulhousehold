@@ -121,3 +121,37 @@ details.note-expand .hint { margin-top:.5rem; }
 
 .live-rest-row { grid-column: 1 / -1; margin-top:.25rem; }
 .rest-amt { font-family: Fraunces, Georgia, serif; font-size:1.35rem; margin:.2rem 0 0; }
+
+html[data-theme="dark"] {
+  --paper: #141816;
+  --card: #1E2420;
+  --ink: #F3EFE7;
+  --muted: #B7AFA4;
+  --line: #33403A;
+  --olive: #D7C4A3;
+  --copper: #D4B483;
+}
+.theme-toggle {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--olive);
+  border-radius: 999px;
+  width: 38px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.theme-toggle:hover { border-color: var(--copper); }
+.theme-toggle svg { width: 18px; height: 18px; }
+footer {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.85rem;
+  color: var(--muted);
+  text-align: center;
+}
+footer a { color: var(--olive); text-decoration: none; margin: 0 0.3rem; }
+footer a:hover { text-decoration: underline; }
