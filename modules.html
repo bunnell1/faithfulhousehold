@@ -123,14 +123,24 @@ function showModule(id) {
   detail.classList.remove('hidden');
   const verses = m.scriptures.map(s => `<div class="verse">${s}</div>`).join('');
   const homework = m.homework.map(h => `<li>${h}</li>`).join('');
+  const idx = modules.findIndex(x => x.id === id);
+  const next = idx < modules.length - 1 ? modules[idx + 1] : null;
+  const nextBtn = next ? `<button class="btn" onclick="showModule('${next.id}')" style="margin-left:0.5rem;">Next →</button>` : '';
   detail.innerHTML = `
-    <button class="btn quiet" onclick="backToList()">← Back</button>
+    <div style="margin-bottom:1rem;">
+      <button class="btn quiet" onclick="backToList()">← Back</button>
+      ${nextBtn}
+    </div>
     <h2>${m.title}</h2>
     <p>${m.content}</p>
     <h3>Scripture</h3>
     ${verses}
     <h3>This Week</h3>
     <ul>${homework}</ul>
+    <div style="margin-top:1.5rem;">
+      <button class="btn quiet" onclick="backToList()">← Back</button>
+      ${nextBtn}
+    </div>
   `;
 }
 
