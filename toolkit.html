@@ -64,6 +64,7 @@ textarea { min-height: 80px; }
     <div class="actions">
       <button class="btn" onclick="saveForm()">Save</button>
       <button class="btn quiet" onclick="downloadForm()">Download</button>
+      <button class="btn quiet" onclick="uploadForm()">Upload</button>
       <button class="btn quiet" onclick="printForm()">Print</button>
       <button class="btn quiet" onclick="clearForm()">Clear</button>
     </div>
@@ -132,6 +133,15 @@ function saveForm() {
 
 function downloadForm() {
   if (!currentTool) return;
+  if (currentTool === 'debt') {
+    const rows = JSON.parse(localStorage.getItem('steward-debt-rows') || '[]');
+    const blob = new Blob([JSON.stringify(rows, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'debt-tracker.json';
+    a.click();
+    return;
+  }
   const tool = tools[currentTool];
   let text = tool.title + '\n\n';
   tool.fields.forEach(f => {
@@ -149,8 +159,43 @@ function printForm() {
   window.print();
 }
 
+
+function uploadForm() {
+  const input = document.createElement('input');
+  input.type = 'file';
+  input.accept = '.json,.txt';
+  input.onchange = function(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(ev) {
+      try {
+        const data = JSON.parse(ev.target.result);
+        if (currentTool === 'debt' && Array.isArray(data)) {
+          localStorage.setItem('steward-debt-rows', JSON.stringify(data));
+          loadDebtRows();
+          calculateProjection();
+          alert('Loaded.');
+        }
+      } catch (err) {
+        alert('Could not read file.');
+      }
+    };
+    reader.readAsText(file);
+  };
+  input.click();
+}
 function clearForm() {
   if (!currentTool || !confirm('Clear this form?')) return;
+  if (currentTool === 'debt') {
+    localStorage.removeItem('steward-debt-rows');
+    document.getElementById('debt-rows').innerHTML = '';
+    addDebtRow();
+    addDebtRow();
+    addDebtRow();
+    calculateProjection();
+    return;
+  }
   tools[currentTool].fields.forEach(f => {
     const el = document.getElementById('f-' + f.id);
     if (el) el.value = '';
