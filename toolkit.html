@@ -241,9 +241,9 @@ function calculateProjection() {
   const debts = rows.map(r => ({...r})).sort((a,b) => a.balance - b.balance);
   const totalExtra = debts.reduce((s,d) => s + d.extra, 0);
   const now = new Date();
-  let html = '<h4>12-Month Projection (Snowball)</h4><div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font-size:0.85rem;"><thead><tr><th style="text-align:left;padding:0.3rem;">Debt</th><th style="text-align:right;padding:0.3rem;">Paid Off</th>';
+  let html = '<h4>12-Month Projection (Snowball)</h4><div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font-size:0.85rem;"><thead><tr><th style="text-align:left;padding:0.3rem;">Debt</th>';
   for (let m = 1; m <= 12; m++) html += `<th style="text-align:right;padding:0.3rem;">Mo ${m}</th>`;
-  html += '</tr></thead><tbody>';
+  html += '<th style="text-align:right;padding:0.3rem;">Est Payoff Date</th></tr></thead><tbody>';
   
   for (let i = 0; i < debts.length; i++) {
     html += `<tr><td style="padding:0.3rem;">${debts[i].name}</td>`;
@@ -260,15 +260,15 @@ function calculateProjection() {
       months.push(bal);
       if (bal === 0 && paidOffMonth === null) paidOffMonth = m + 1;
     }
+    months.forEach(b => { html += `<td style="text-align:right;padding:0.3rem;">$${b.toFixed(0)}</td>`; });
     const totalPayment = debts[i].minimum + debts[i].extra;
     const payoffMonths = monthsToPayoff(debts[i].balance, totalPayment, debts[i].rate);
     if (payoffMonths) {
       const paidDate = new Date(now.getFullYear(), now.getMonth() + payoffMonths, 1);
       html += `<td style="text-align:right;padding:0.3rem;">${paidDate.toLocaleDateString('en-US', {month:'short', year:'numeric'})}</td>`;
     } else {
-      html += `<td style="text-align:right;padding:0.3rem;color:var(--muted);">—</td>`;
+      html += `<td style="text-align:right;padding:0.3rem;color:var(--muted);" title="Payment does not cover interest">—</td>`;
     }
-    months.forEach(b => { html += `<td style="text-align:right;padding:0.3rem;">$${b.toFixed(0)}</td>`; });
     html += '</tr>';
   }
   html += '</tbody></table></div>';
