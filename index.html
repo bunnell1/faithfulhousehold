@@ -71,6 +71,14 @@ html[data-theme="dark"] input, html[data-theme="dark"] textarea { background: #1
         <button class="btn solid" type="button" id="open-toolkit">Toolkit</button>
         <button class="btn quiet" type="button" id="open-about">What this is, and is not</button>
       </div>
+      <div id="progress-checklist" style="margin-top:1.5rem;padding:1rem;border:1px solid var(--line);border-radius:0.5rem;">
+        <h3 style="margin:0 0 0.5rem;font-size:1rem;">This month</h3>
+        <label style="display:block;margin:0.3rem 0;"><input type="checkbox" data-step="give"> Give named</label>
+        <label style="display:block;margin:0.3rem 0;"><input type="checkbox" data-step="owe"> Owe named</label>
+        <label style="display:block;margin:0.3rem 0;"><input type="checkbox" data-step="keep"> Keep named</label>
+        <label style="display:block;margin:0.3rem 0;"><input type="checkbox" data-step="live"> Living within the remainder</label>
+        <button class="btn quiet" type="button" id="reset-month" style="margin-top:0.5rem;">Reset for next month</button>
+      </div>
       
       <p class="hint stay">Entered numbers stay on your device. They are not uploaded. This is a planning aid, not financial, tax, or investment advice.</p>
     </div>
@@ -213,6 +221,25 @@ const catalog = [
 document.getElementById('open-plan').onclick = function() { location.href = 'modules.html'; };
 document.getElementById('open-toolkit').onclick = function() { location.href = 'toolkit.html'; };
 document.getElementById('open-about').onclick = function() { location.href = 'about.html'; };
+
+
+// Progress checklist
+(function() {
+  const saved = JSON.parse(localStorage.getItem('steward-checklist') || '{}');
+  document.querySelectorAll('#progress-checklist input').forEach(cb => {
+    cb.checked = saved[cb.dataset.step] || false;
+    cb.onchange = function() {
+      const state = JSON.parse(localStorage.getItem('steward-checklist') || '{}');
+      state[this.dataset.step] = this.checked;
+      localStorage.setItem('steward-checklist', JSON.stringify(state));
+    };
+  });
+  document.getElementById('reset-month').onclick = function() {
+    localStorage.removeItem('steward-checklist');
+    localStorage.removeItem('steward-done');
+    document.querySelectorAll('#progress-checklist input').forEach(cb => cb.checked = false);
+  };
+})();
 
 function doHomeSearch() {
   const q = document.getElementById('home-search').value.trim().toLowerCase();
