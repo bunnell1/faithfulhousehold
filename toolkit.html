@@ -347,8 +347,41 @@ function renderBudgetForm() {
     <label>Notes</label>
     <textarea id="budget-notes" style="width:100%;min-height:60px;">${saved.notes || ''}</textarea>
     <div id="budget-projection" style="margin-top:1.5rem;"></div>
+    <div id="budget-checklist" style="margin-top:1.5rem;padding:1rem;border:1px solid var(--line);border-radius:0.5rem;">
+      <h4 style="margin:0 0 0.5rem;">This month</h4>
+      <label style="display:block;margin:0.3rem 0;"><input type="checkbox" id="check-give"> Give named</label>
+      <label style="display:block;margin:0.3rem 0;"><input type="checkbox" id="check-owe"> Owe named</label>
+      <label style="display:block;margin:0.3rem 0;"><input type="checkbox" id="check-keep"> Keep named</label>
+      <label style="display:block;margin:0.3rem 0;"><input type="checkbox" id="check-live"> Living within the remainder</label>
+    </div>
   `;
   calculateBudget();
+  updateChecklist();
+}
+
+
+function updateChecklist() {
+  const income = parseFloat(document.getElementById('budget-income')?.value) || 0;
+  const givePct = parseInt(document.getElementById('budget-give')?.value) || 0;
+  const owe = parseFloat(document.getElementById('budget-owe')?.value) || 0;
+  const keepPct = parseInt(document.getElementById('budget-keep')?.value) || 0;
+  const give = income * givePct / 100;
+  const keep = income * keepPct / 100;
+  const live = Math.max(0, income - give - owe - keep);
+  const saved = JSON.parse(localStorage.getItem('steward-checklist') || '{}');
+  if (document.getElementById('check-give')) {
+    document.getElementById('check-give').checked = saved.give || give > 0;
+    document.getElementById('check-owe').checked = saved.owe || owe > 0;
+    document.getElementById('check-keep').checked = saved.keep || keep > 0;
+    document.getElementById('check-live').checked = saved.live || (income > 0 && live >= 0);
+    ['give','owe','keep','live'].forEach(step => {
+      document.getElementById('check-' + step).onchange = function() {
+        const state = JSON.parse(localStorage.getItem('steward-checklist') || '{}');
+        state[step] = this.checked;
+        localStorage.setItem('steward-checklist', JSON.stringify(state));
+      };
+    });
+  }
 }
 
 function calculateBudget() {
@@ -387,6 +420,7 @@ function calculateBudget() {
   html += `<td style="text-align:right;padding:0.3rem;">$${(monthTotal * 12).toFixed(0)}</td></tr>`;
   html += '</tbody></table></div>';
   document.getElementById('budget-projection').innerHTML = html;
+  updateChecklist();
 }
 
 // Override openTool for debt
