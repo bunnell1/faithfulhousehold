@@ -155,3 +155,18 @@ footer {
 }
 footer a { color: var(--olive); text-decoration: none; margin: 0 0.3rem; }
 footer a:hover { text-decoration: underline; }
+
+/* Mobile improvements */
+@media (max-width: 600px) {
+  .wrap { padding: 1rem 0.75rem 4rem; }
+  header nav a { padding: 0.6rem 0.5rem; }
+  header nav svg { width: 22px; height: 22px; }
+  .btn { padding: 0.7rem 1rem; font-size: 1rem; min-height: 44px; }
+  input[type="text"], input[type="number"], textarea, select { font-size: 16px; padding: 0.7rem; }
+  input[type="range"] { height: 32px; }
+  #progress-checklist label { padding: 0.4rem 0; font-size: 1rem; }
+  #progress-checklist input[type="checkbox"] { width: 20px; height: 20px; margin-right: 0.5rem; }
+  table { font-size: 0.8rem; }
+  .module-card { padding: 1rem; }
+  .module-card h3 { font-size: 1.1rem; }
+}
