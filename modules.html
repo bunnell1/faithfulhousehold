@@ -133,7 +133,8 @@ function showModule(id) {
   const reading = (m.furtherReading || []).map(b => `<li><a href="${b.url}" target="_blank">${b.title}</a> — ${b.note}</li>`).join('');
   const idx = modules.findIndex(x => x.id === id);
   const next = idx < modules.length - 1 ? modules[idx + 1] : null;
-  const nextBtn = next ? `<button class="btn" onclick="showModule('${next.id}')" style="margin-left:0.5rem;">Next →</button>` : '';
+  let nextBtn = next ? `<button class="btn" onclick="showModule('${next.id}')" style="margin-left:0.5rem;">Next →</button>` : '';
+  if (id === 'live-content') nextBtn = `<a href="toolkit.html" class="btn" style="margin-left:0.5rem;">Next → Toolkit</a>`;
   detail.innerHTML = `
     <div style="margin-bottom:1rem;">
       <button class="btn quiet" onclick="backToList()">← Back</button>
