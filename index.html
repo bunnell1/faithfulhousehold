@@ -227,7 +227,7 @@ html[data-theme="dark"] input, html[data-theme="dark"] textarea { background: #1
 <script>
 const catalog = [
   { type: "topic", id: "give", title: "Give", summary: "Firstfruits before the rest of the month", url: "give.html" },
-  { type: "topic", id: "owe", title: "Owe", summary: "Name the payment and confront the debt", url: "owe.html" },
+  { type: "topic", id: "owe", title: "Owe", summary: "Name the payment and confront the debt. Handling debt and what is owed.", url: "owe.html" },
   { type: "topic", id: "keep", title: "Keep", summary: "A reserve from what remains", url: "keep.html" },
   { type: "topic", id: "live", title: "Live", summary: "Contentment inside the boundary", url: "live.html" },
   { type: "module", id: "ownership", title: "God Owns Everything", summary: "We are stewards, not owners", url: "modules.html" },
@@ -239,16 +239,18 @@ const catalog = [
   { type: "module", id: "live-content", title: "Live Contentedly", summary: "Contentment is great gain", url: "modules.html" },
   { type: "tool", id: "budget", title: "Monthly Budget", summary: "Income, give, owe, keep, live", url: "toolkit.html" },
   { type: "tool", id: "giving", title: "Giving Plan", summary: "What is set apart and where it goes", url: "toolkit.html" },
-  { type: "tool", id: "debt", title: "Debt Tracker", summary: "Balances, minimums, and extra", url: "toolkit.html" }
+  { type: "tool", id: "debt", title: "Debt Tracker", summary: "Balances, minimums, and extra. Handling debt over time.", url: "toolkit.html" }
 ];
 
 function doHomeSearch() {
   const q = document.getElementById('home-search').value.trim().toLowerCase();
   if (!q) return;
   const el = document.getElementById('home-results');
-  const matches = catalog.filter(c => 
-    c.title.toLowerCase().includes(q) || c.summary.toLowerCase().includes(q)
-  ).slice(0, 5);
+  const words = q.split(/\s+/).filter(w => w.length > 2);
+  const matches = catalog.filter(c => {
+    const text = (c.title + ' ' + c.summary).toLowerCase();
+    return words.some(w => text.includes(w));
+  }).slice(0, 5);
   if (!matches.length) {
     el.innerHTML = '<p>No matches. Try a different word.</p>';
     return;
