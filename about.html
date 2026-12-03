@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — Grace & Truth Steward</title>
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <a href="/" class="brand">
+      <span class="mark"><img src="icon-192.png" alt=""></span>
+      <span class="word">Grace & Truth<br>Steward</span>
+    </a>
+    <nav>
+      <a href="/" title="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Home</span></a>
+      <a href="modules.html" title="Start Here"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>Start Here</span></a>
+      <a href="toolkit.html" title="Toolkit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg><span>Toolkit</span></a>
+      <a href="scripture.html" title="Scripture"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>Scripture</span></a>
+      <button id="theme-toggle" class="theme-toggle" title="Toggle dark mode"><svg id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"></svg></button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <h1>What this is, and is not</h1>
+  <p class="lede">Grace & Truth Steward is a tool for ordering a household month by the order of Scripture: Give, Owe, Keep, Live.</p>
+
+  <h2>What this is</h2>
+  <ul>
+    <li>A guide for naming what is given, owed, kept, and used for living.</li>
+    <li>Scripture for each step, with the ESV text on hover.</li>
+    <li>Tools that stay on your device: a monthly budget, a giving plan, and a debt tracker.</li>
+    <li>A place to start the month with what is set apart, not with what is left.</li>
+  </ul>
+
+  <h2>What this is not</h2>
+  <ul>
+    <li>Not financial advice. It does not recommend products, investments, or strategies.</li>
+    <li>Not a budget app that tracks every transaction. It names the order of the month.</li>
+    <li>Not a substitute for pastoral care or biblical counsel when the household is in distress.</li>
+    <li>Not a place where data is uploaded. What you enter stays on this device.</li>
+  </ul>
+
+  <p style="margin-top:1.5rem;"><a href="modules.html" class="btn solid">Open this month</a></p>
+</main>
+
+<footer>
+  <a href="https://graceandtruthministry.com">Grace & Truth Ministry</a> ·
+  <a href="https://graceandtruthministry.com/about.html">Ministry</a> ·
+  <a href="https://graceandtruthministry.com/privacy.html">Privacy</a> ·
+  <a href="https://graceandtruthministry.com/terms.html">Terms</a>
+  <p style="margin-top:0.4rem;font-size:0.8rem;">Scripture quotations are from the ESV® Bible. Used by permission. All rights reserved.</p>
+  <p>© 2026 Grace & Truth Steward</p>
+</footer>
+
+<script>
+(function() {
+  function icon() {
+    var el = document.getElementById('theme-icon');
+    if (!el) return;
+    var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    el.innerHTML = dark
+      ? '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>'
+      : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+  }
+  icon();
+  var btn = document.getElementById('theme-toggle');
+  if (btn) {
+    btn.onclick = function() {
+      var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+      icon();
+    };
+  }
+  var saved = localStorage.getItem('theme');
+  if (saved) document.documentElement.setAttribute('data-theme', saved);
+  icon();
+})();
+</script>
+</body>
+</html>
