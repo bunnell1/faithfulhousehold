@@ -242,6 +242,9 @@ const catalog = [
   { type: "tool", id: "debt", title: "Debt Tracker", summary: "Balances, minimums, and extra. Handling debt over time.", url: "toolkit.html" }
 ];
 
+document.getElementById('open-plan').onclick = function() { location.href = 'modules.html'; };
+document.getElementById('open-about').onclick = function() { location.href = 'about.html'; };
+
 function doHomeSearch() {
   const q = document.getElementById('home-search').value.trim().toLowerCase();
   if (!q) return;
