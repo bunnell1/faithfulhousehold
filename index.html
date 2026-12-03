@@ -67,7 +67,8 @@ html[data-theme="dark"] input, html[data-theme="dark"] textarea { background: #1
         <div id="home-results" style="margin-top:0.8rem;"></div>
       </div>
       <div class="actions">
-        <button class="btn solid" type="button" id="open-plan">Open this month</button>
+        <button class="btn solid" type="button" id="open-plan">Start Here</button>
+        <button class="btn solid" type="button" id="open-toolkit">Toolkit</button>
         <button class="btn quiet" type="button" id="open-about">What this is, and is not</button>
       </div>
       <ol class="steps">
@@ -243,6 +244,7 @@ const catalog = [
 ];
 
 document.getElementById('open-plan').onclick = function() { location.href = 'modules.html'; };
+document.getElementById('open-toolkit').onclick = function() { location.href = 'toolkit.html'; };
 document.getElementById('open-about').onclick = function() { location.href = 'about.html'; };
 
 function doHomeSearch() {
