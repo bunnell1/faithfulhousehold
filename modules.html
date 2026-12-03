@@ -52,7 +52,8 @@ const modules = [
     summary: "The earth is the Lord's. We are stewards, not owners.",
     content: "Everything belongs to God. We manage what He has entrusted to us. This changes how we think about income, possessions, and decisions. We do not ask, 'What do I want to do with my money?' We ask, 'What does God want me to do with what is His?'",
     scriptures: ["Psalm 24:1", "Deuteronomy 8:17-18"],
-    homework: ["Read Psalm 24:1 and write one sentence about what it means for your household.", "Pray and name one area where you have been thinking of yourself as the owner."]
+    homework: ["Read Psalm 24:1 and write one sentence about what it means for your household.", "Pray and name one area where you have been thinking of yourself as the owner."],
+    furtherReading: [{ title: "Money, Possessions, and Eternity", url: "https://www.amazon.com/dp/0842353607", note: "Randy Alcorn" }]
   },
   {
     id: "faithfulness",
@@ -76,7 +77,8 @@ const modules = [
     summary: "Firstfruits come before the rest of the month.",
     content: "Giving comes first because Scripture treats the firstfruits as the Lord's portion. The month begins with what is set apart, not with what is left. A named amount keeps the heart oriented toward the Giver.",
     scriptures: ["Proverbs 3:9", "2 Corinthians 9:7"],
-    homework: ["Name a specific amount to give this month before other spending is decided.", "Pray over that amount."]
+    homework: ["Name a specific amount to give this month before other spending is decided.", "Pray over that amount."],
+    furtherReading: [{ title: "The Treasure Principle", url: "https://www.amazon.com/dp/1590525086", note: "Randy Alcorn" }]
   },
   {
     id: "owe-none",
@@ -84,7 +86,8 @@ const modules = [
     summary: "The borrower is the slave of the lender.",
     content: "Debt makes the borrower a servant of the lender. Naming the balance and the payment confronts the debt instead of leaving it vague. Extra that fits can go toward the smallest balance. When a balance reaches zero, its payment is free for the next.",
     scriptures: ["Proverbs 22:7", "Romans 13:8"],
-    homework: ["List every debt with its balance and minimum payment.", "Name the amount that must go out this month after giving."]
+    homework: ["List every debt with its balance and minimum payment.", "Name the amount that must go out this month after giving."],
+    furtherReading: [{ title: "The Total Money Makeover", url: "https://www.amazon.com/dp/1595555277", note: "Dave Ramsey" }]
   },
   {
     id: "keep-wisely",
@@ -100,7 +103,8 @@ const modules = [
     summary: "Contentment is found inside the boundary.",
     content: "Living is the remainder after giving, what is owed, and a reserve. It is the boundary of the month, not the starting point for new wants. Godliness with contentment is great gain.",
     scriptures: ["1 Timothy 6:6", "Hebrews 13:5"],
-    homework: ["Use what remains for ordinary living expenses.", "Write one sentence about contentment with what is left."]
+    homework: ["Use what remains for ordinary living expenses.", "Write one sentence about contentment with what is left."],
+    furtherReading: [{ title: "Contentment", url: "https://www.amazon.com/dp/1433564969", note: "Lydia Brownback" }]
   }
 ];
 
@@ -123,6 +127,7 @@ function showModule(id) {
   detail.classList.remove('hidden');
   const verses = m.scriptures.map(s => `<div class="verse"><a href="#" class="verse-link" data-ref="${s}">${s}</a></div>`).join('');
   const homework = m.homework.map(h => `<li>${h}</li>`).join('');
+  const reading = (m.furtherReading || []).map(b => `<li><a href="${b.url}" target="_blank">${b.title}</a> — ${b.note}</li>`).join('');
   const idx = modules.findIndex(x => x.id === id);
   const next = idx < modules.length - 1 ? modules[idx + 1] : null;
   const nextBtn = next ? `<button class="btn" onclick="showModule('${next.id}')" style="margin-left:0.5rem;">Next →</button>` : '';
@@ -137,6 +142,7 @@ function showModule(id) {
     ${verses}
     <h3>This Week</h3>
     <ul>${homework}</ul>
+    ${reading ? '<h3>For Further Reading</h3><ul>' + reading + '</ul>' : ''}
     <div style="margin-top:1.5rem;">
       <button class="btn quiet" onclick="backToList()">← Back</button>
       ${nextBtn}
