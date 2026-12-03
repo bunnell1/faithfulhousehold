@@ -77,14 +77,7 @@ textarea { min-height: 80px; }
 const tools = {
   budget: {
     title: "Monthly Budget",
-    fields: [
-      { id: "income", label: "Income this month", type: "text" },
-      { id: "give", label: "Give (firstfruits)", type: "text" },
-      { id: "owe", label: "Owe (debt payments)", type: "text" },
-      { id: "keep", label: "Keep (reserve)", type: "text" },
-      { id: "live", label: "Live (remainder)", type: "text" },
-      { id: "notes", label: "Notes", type: "textarea" }
-    ]
+    custom: true
   },
   giving: {
     title: "Giving Plan",
@@ -206,6 +199,11 @@ function clearForm() {
     addDebtRow();
     addDebtRow();
     calculateProjection();
+    return;
+  }
+  if (currentTool === 'budget') {
+    localStorage.removeItem('steward-budget');
+    renderBudgetForm();
     return;
   }
   tools[currentTool].fields.forEach(f => {
@@ -332,6 +330,65 @@ function calculateProjection() {
   document.getElementById('debt-projection').innerHTML = html;
 }
 
+
+function renderBudgetForm() {
+  const fields = document.getElementById('form-fields');
+  const saved = JSON.parse(localStorage.getItem('steward-budget') || '{}');
+  fields.innerHTML = `
+    <p style="color:var(--muted);font-size:0.95rem;margin-bottom:1rem;">Enter monthly income. Use the sliders to set Give and Keep as percentages. Owe is a fixed amount. Live is the remainder.</p>
+    <label>Monthly Income</label>
+    <input type="number" id="budget-income" value="${saved.income || ''}" style="width:100%;" oninput="calculateBudget()">
+    <label style="margin-top:1rem;">Give: <span id="give-pct-label">${saved.givePct || 10}</span>%</label>
+    <input type="range" id="budget-give" min="0" max="30" value="${saved.givePct || 10}" style="width:100%;" oninput="calculateBudget()">
+    <label>Owe (debt payments per month)</label>
+    <input type="number" id="budget-owe" value="${saved.owe || ''}" style="width:100%;" oninput="calculateBudget()">
+    <label style="margin-top:1rem;">Keep: <span id="keep-pct-label">${saved.keepPct || 10}</span>%</label>
+    <input type="range" id="budget-keep" min="0" max="30" value="${saved.keepPct || 10}" style="width:100%;" oninput="calculateBudget()">
+    <label>Notes</label>
+    <textarea id="budget-notes" style="width:100%;min-height:60px;">${saved.notes || ''}</textarea>
+    <div id="budget-projection" style="margin-top:1.5rem;"></div>
+  `;
+  calculateBudget();
+}
+
+function calculateBudget() {
+  const income = parseFloat(document.getElementById('budget-income').value) || 0;
+  const givePct = parseInt(document.getElementById('budget-give').value) || 0;
+  const owe = parseFloat(document.getElementById('budget-owe').value) || 0;
+  const keepPct = parseInt(document.getElementById('budget-keep').value) || 0;
+  document.getElementById('give-pct-label').textContent = givePct;
+  document.getElementById('keep-pct-label').textContent = keepPct;
+  const notes = document.getElementById('budget-notes').value;
+  localStorage.setItem('steward-budget', JSON.stringify({ income, givePct, owe, keepPct, notes }));
+  if (!income) {
+    document.getElementById('budget-projection').innerHTML = '';
+    return;
+  }
+  const give = income * givePct / 100;
+  const keep = income * keepPct / 100;
+  const live = Math.max(0, income - give - owe - keep);
+  let html = '<h4>12-Month Projection</h4><p style="font-size:0.85rem;color:var(--copper);margin:0 0 0.5rem;font-weight:600;">← Scroll right for all months and totals →</p><div style="overflow-x:auto;max-width:100%;"><table style="border-collapse:collapse;font-size:0.85rem;white-space:nowrap;"><thead><tr><th style="text-align:left;padding:0.3rem;">Category</th>';
+  for (let m = 1; m <= 12; m++) html += `<th style="text-align:right;padding:0.3rem;">Mo ${m}</th>`;
+  html += '<th style="text-align:right;padding:0.3rem;font-weight:700;">Total</th></tr></thead><tbody>';
+  const cats = [
+    { name: 'Give', val: give },
+    { name: 'Owe', val: owe },
+    { name: 'Keep', val: keep },
+    { name: 'Live', val: live }
+  ];
+  cats.forEach(c => {
+    html += `<tr><td style="padding:0.3rem;">${c.name}</td>`;
+    for (let m = 0; m < 12; m++) html += `<td style="text-align:right;padding:0.3rem;">$${c.val.toFixed(0)}</td>`;
+    html += `<td style="text-align:right;padding:0.3rem;font-weight:700;">$${(c.val * 12).toFixed(0)}</td></tr>`;
+  });
+  html += '<tr style="border-top:1px solid var(--line);font-weight:600;"><td style="padding:0.3rem;">Total</td>';
+  const monthTotal = give + owe + keep + live;
+  for (let m = 0; m < 12; m++) html += `<td style="text-align:right;padding:0.3rem;">$${monthTotal.toFixed(0)}</td>`;
+  html += `<td style="text-align:right;padding:0.3rem;">$${(monthTotal * 12).toFixed(0)}</td></tr>`;
+  html += '</tbody></table></div>';
+  document.getElementById('budget-projection').innerHTML = html;
+}
+
 // Override openTool for debt
 const origOpenTool = openTool;
 openTool = function(id) {
@@ -341,6 +398,14 @@ openTool = function(id) {
     document.getElementById('form-view').classList.remove('hidden');
     document.getElementById('form-title').textContent = 'Debt Tracker';
     renderDebtForm();
+    return;
+  }
+  if (id === 'budget') {
+    currentTool = id;
+    document.getElementById('tool-list').classList.add('hidden');
+    document.getElementById('form-view').classList.remove('hidden');
+    document.getElementById('form-title').textContent = 'Monthly Budget';
+    renderBudgetForm();
     return;
   }
   origOpenTool(id);
