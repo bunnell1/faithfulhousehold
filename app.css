@@ -390,10 +390,11 @@ input, textarea { background: var(--input-bg); border: 1px solid var(--border); 
 }
 
 /* Toolkit form buttons */
-.form-view .btn {
-  background: transparent;
-  color: var(--accent);
-  border: 1px solid var(--accent);
+.form-view .btn,
+.form-view button.btn {
+  background: transparent !important;
+  color: var(--accent) !important;
+  border: 1px solid var(--accent) !important;
 }
 .form-view .btn:hover {
   background: var(--accent);
