@@ -96,6 +96,14 @@ header {
   background: var(--bg);
   flex-shrink: 0;
 }
+.mark img, .brand img {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+header { padding: 0.7rem 1.25rem; }
+.header-inner, header > div { max-width: 1120px; margin: 0 auto; padding: 0 1.25rem; }
 .brand-name { display: block; font-family: var(--font-serif); font-size: 1.15rem; line-height: 1.1; color: var(--accent); }
 .brand-sub { display: block; font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-top: 0.15rem; }
 nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.1rem; }
