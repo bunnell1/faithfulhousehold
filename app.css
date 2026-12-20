@@ -388,3 +388,22 @@ input, textarea { background: var(--input-bg); border: 1px solid var(--border); 
   color: white !important;
   border-color: var(--accent);
 }
+
+/* Toolkit form buttons */
+.form-view .btn {
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+}
+.form-view .btn:hover {
+  background: var(--accent);
+  color: white;
+}
+.form-view .btn.quiet {
+  border-color: var(--border);
+}
+.form-view .btn.quiet:hover {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
