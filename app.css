@@ -366,7 +366,7 @@ input, textarea { background: var(--input-bg); border: 1px solid var(--border); 
 .btn.solid { background: var(--accent); color: white; }
 .btn.quiet { background: transparent; border: 1px solid var(--border); color: var(--accent); }
 
-.btn { background: var(--accent); color: white; border: none; padding: 0.6rem 1rem; border-radius: 999px; cursor: pointer; font-family: inherit; font-size: 0.9rem; }
-.btn:hover { background: var(--accent-deep); }
+.btn { background: var(--accent); color: white; border: none; padding: 0.6rem 1rem; border-radius: 999px; cursor: pointer; font-family: inherit; font-size: 0.9rem; transition: background 0.15s ease; }
+.btn:hover { background: var(--accent-deep); color: white; }
 .btn.quiet { background: transparent; border: 1px solid var(--border); color: var(--accent); }
-.btn.quiet:hover { border-color: var(--gold); background: var(--hover); }
+.btn.quiet:hover { background: var(--accent); color: white; border-color: var(--accent); }
