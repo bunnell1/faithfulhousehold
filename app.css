@@ -4,6 +4,7 @@
     main, #view-home { text-align: center; }
     main .actions, #view-home .actions { justify-content: center; }
     #view-home .eyebrow, #view-home h1, #view-home .lede, #view-home p { text-align: center; }
+    #view-home > div[style*="max-width"] { margin-left: auto; margin-right: auto; }
     h1,h2,.display { font-family: "Source Sans 3", sans-serif; font-weight: 600; letter-spacing: -0.01em; }
     button, input { font: inherit; }
     button { cursor: pointer; }
