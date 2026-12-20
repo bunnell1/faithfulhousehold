@@ -81,11 +81,7 @@ const tools = {
   },
   giving: {
     title: "Giving Plan",
-    fields: [
-      { id: "amount", label: "Amount set apart", type: "text" },
-      { id: "where", label: "Where it goes", type: "textarea" },
-      { id: "why", label: "Why this amount", type: "textarea" }
-    ]
+    custom: true
   },
   debt: {
     title: "Debt Tracker",
@@ -101,6 +97,9 @@ function openTool(id) {
   document.getElementById('tool-list').classList.add('hidden');
   document.getElementById('form-view').classList.remove('hidden');
   document.getElementById('form-title').textContent = tool.title;
+  if (id === 'giving') { renderGivingForm(); return; }
+  if (id === 'debt') { renderDebtForm(); return; }
+  if (id === 'budget') { renderBudgetForm(); return; }
   const fields = document.getElementById('form-fields');
   fields.innerHTML = tool.fields.map(f => {
     const saved = localStorage.getItem('steward-' + id + '-' + f.id) || '';
@@ -444,6 +443,88 @@ openTool = function(id) {
   }
   origOpenTool(id);
 };
+
+function renderGivingForm() {
+  const fields = document.getElementById('form-fields');
+  fields.innerHTML = `
+    <p style="color:var(--muted);font-size:0.95rem;margin-bottom:1rem;">Enter each giving category. The table shows monthly amounts and an annual total.</p>
+    <div style="overflow-x:auto;">
+      <table style="border-collapse:collapse;font-size:0.9rem;width:100%;">
+        <thead>
+          <tr style="border-bottom:1px solid var(--line);">
+            <th style="text-align:left;padding:0.4rem;">Category</th>
+            <th style="text-align:right;padding:0.4rem;">Monthly</th>
+            <th style="text-align:left;padding:0.4rem;">Notes</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="giving-rows"></tbody>
+      </table>
+    </div>
+    <button class="btn quiet" onclick="addGivingRow()" style="margin-top:0.5rem;">+ Add category</button>
+    <div id="giving-summary" style="margin-top:1.5rem;"></div>
+  `;
+  loadGivingRows();
+  calculateGiving();
+}
+
+function addGivingRow(category='', monthly='', notes='') {
+  const tbody = document.getElementById('giving-rows');
+  const tr = document.createElement('tr');
+  tr.innerHTML = `
+    <td style="padding:0.3rem;"><input type="text" value="${category}" placeholder="e.g. Church, Mission" style="width:100%;" oninput="saveGivingRows();calculateGiving()"></td>
+    <td style="padding:0.3rem;"><input type="number" value="${monthly}" placeholder="0" style="width:80px;text-align:right;" oninput="saveGivingRows();calculateGiving()"></td>
+    <td style="padding:0.3rem;"><input type="text" value="${notes}" placeholder="Optional" style="width:100%;" oninput="saveGivingRows()"></td>
+    <td style="padding:0.3rem;"><button class="btn quiet" onclick="this.closest('tr').remove();saveGivingRows();calculateGiving()" style="padding:0.3rem 0.5rem;">✕</button></td>
+  `;
+  tbody.appendChild(tr);
+}
+
+function saveGivingRows() {
+  const rows = [];
+  document.querySelectorAll('#giving-rows tr').forEach(tr => {
+    const inputs = tr.querySelectorAll('input');
+    rows.push({ category: inputs[0].value, monthly: inputs[1].value, notes: inputs[2].value });
+  });
+  localStorage.setItem('steward-giving-rows', JSON.stringify(rows));
+}
+
+function loadGivingRows() {
+  const rows = JSON.parse(localStorage.getItem('steward-giving-rows') || '[]');
+  document.getElementById('giving-rows').innerHTML = '';
+  if (rows.length === 0) {
+    addGivingRow();
+    addGivingRow();
+    addGivingRow();
+  } else {
+    rows.forEach(r => addGivingRow(r.category, r.monthly, r.notes));
+  }
+}
+
+function calculateGiving() {
+  let monthlyTotal = 0;
+  const categories = [];
+  document.querySelectorAll('#giving-rows tr').forEach(tr => {
+    const inputs = tr.querySelectorAll('input');
+    const monthly = parseFloat(inputs[1].value) || 0;
+    if (monthly > 0) {
+      monthlyTotal += monthly;
+      categories.push({ category: inputs[0].value || 'Unnamed', monthly: monthly });
+    }
+  });
+  const annual = monthlyTotal * 12;
+  let html = '<div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1rem;">';
+  html += '<h4 style="margin:0 0 0.5rem;">Annual Summary</h4>';
+  html += '<table style="width:100%;border-collapse:collapse;font-size:0.9rem;">';
+  html += '<tr style="border-bottom:1px solid var(--border);"><th style="text-align:left;padding:0.3rem;">Category</th><th style="text-align:right;padding:0.3rem;">Monthly</th><th style="text-align:right;padding:0.3rem;">Annual</th></tr>';
+  categories.forEach(c => {
+    html += `<tr><td style="padding:0.3rem;">${c.category}</td><td style="text-align:right;padding:0.3rem;">$${c.monthly.toFixed(0)}</td><td style="text-align:right;padding:0.3rem;">$${(c.monthly * 12).toFixed(0)}</td></tr>`;
+  });
+  html += `<tr style="border-top:1px solid var(--border);font-weight:bold;"><td style="padding:0.3rem;">Total</td><td style="text-align:right;padding:0.3rem;">$${monthlyTotal.toFixed(0)}</td><td style="text-align:right;padding:0.3rem;">$${annual.toFixed(0)}</td></tr>`;
+  html += '</table></div>';
+  document.getElementById('giving-summary').innerHTML = html;
+}
+
 </script>
 
 <footer>
@@ -489,6 +570,88 @@ openTool = function(id) {
   if (saved) document.documentElement.setAttribute('data-theme', saved);
   icon();
 })();
+
+function renderGivingForm() {
+  const fields = document.getElementById('form-fields');
+  fields.innerHTML = `
+    <p style="color:var(--muted);font-size:0.95rem;margin-bottom:1rem;">Enter each giving category. The table shows monthly amounts and an annual total.</p>
+    <div style="overflow-x:auto;">
+      <table style="border-collapse:collapse;font-size:0.9rem;width:100%;">
+        <thead>
+          <tr style="border-bottom:1px solid var(--line);">
+            <th style="text-align:left;padding:0.4rem;">Category</th>
+            <th style="text-align:right;padding:0.4rem;">Monthly</th>
+            <th style="text-align:left;padding:0.4rem;">Notes</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="giving-rows"></tbody>
+      </table>
+    </div>
+    <button class="btn quiet" onclick="addGivingRow()" style="margin-top:0.5rem;">+ Add category</button>
+    <div id="giving-summary" style="margin-top:1.5rem;"></div>
+  `;
+  loadGivingRows();
+  calculateGiving();
+}
+
+function addGivingRow(category='', monthly='', notes='') {
+  const tbody = document.getElementById('giving-rows');
+  const tr = document.createElement('tr');
+  tr.innerHTML = `
+    <td style="padding:0.3rem;"><input type="text" value="${category}" placeholder="e.g. Church, Mission" style="width:100%;" oninput="saveGivingRows();calculateGiving()"></td>
+    <td style="padding:0.3rem;"><input type="number" value="${monthly}" placeholder="0" style="width:80px;text-align:right;" oninput="saveGivingRows();calculateGiving()"></td>
+    <td style="padding:0.3rem;"><input type="text" value="${notes}" placeholder="Optional" style="width:100%;" oninput="saveGivingRows()"></td>
+    <td style="padding:0.3rem;"><button class="btn quiet" onclick="this.closest('tr').remove();saveGivingRows();calculateGiving()" style="padding:0.3rem 0.5rem;">✕</button></td>
+  `;
+  tbody.appendChild(tr);
+}
+
+function saveGivingRows() {
+  const rows = [];
+  document.querySelectorAll('#giving-rows tr').forEach(tr => {
+    const inputs = tr.querySelectorAll('input');
+    rows.push({ category: inputs[0].value, monthly: inputs[1].value, notes: inputs[2].value });
+  });
+  localStorage.setItem('steward-giving-rows', JSON.stringify(rows));
+}
+
+function loadGivingRows() {
+  const rows = JSON.parse(localStorage.getItem('steward-giving-rows') || '[]');
+  document.getElementById('giving-rows').innerHTML = '';
+  if (rows.length === 0) {
+    addGivingRow();
+    addGivingRow();
+    addGivingRow();
+  } else {
+    rows.forEach(r => addGivingRow(r.category, r.monthly, r.notes));
+  }
+}
+
+function calculateGiving() {
+  let monthlyTotal = 0;
+  const categories = [];
+  document.querySelectorAll('#giving-rows tr').forEach(tr => {
+    const inputs = tr.querySelectorAll('input');
+    const monthly = parseFloat(inputs[1].value) || 0;
+    if (monthly > 0) {
+      monthlyTotal += monthly;
+      categories.push({ category: inputs[0].value || 'Unnamed', monthly: monthly });
+    }
+  });
+  const annual = monthlyTotal * 12;
+  let html = '<div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1rem;">';
+  html += '<h4 style="margin:0 0 0.5rem;">Annual Summary</h4>';
+  html += '<table style="width:100%;border-collapse:collapse;font-size:0.9rem;">';
+  html += '<tr style="border-bottom:1px solid var(--border);"><th style="text-align:left;padding:0.3rem;">Category</th><th style="text-align:right;padding:0.3rem;">Monthly</th><th style="text-align:right;padding:0.3rem;">Annual</th></tr>';
+  categories.forEach(c => {
+    html += `<tr><td style="padding:0.3rem;">${c.category}</td><td style="text-align:right;padding:0.3rem;">$${c.monthly.toFixed(0)}</td><td style="text-align:right;padding:0.3rem;">$${(c.monthly * 12).toFixed(0)}</td></tr>`;
+  });
+  html += `<tr style="border-top:1px solid var(--border);font-weight:bold;"><td style="padding:0.3rem;">Total</td><td style="text-align:right;padding:0.3rem;">$${monthlyTotal.toFixed(0)}</td><td style="text-align:right;padding:0.3rem;">$${annual.toFixed(0)}</td></tr>`;
+  html += '</table></div>';
+  document.getElementById('giving-summary').innerHTML = html;
+}
+
 </script>
 </body>
 </html>
