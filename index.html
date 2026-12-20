@@ -52,26 +52,24 @@ html[data-theme="dark"] input, html[data-theme="dark"] textarea { background: #1
       </div>
     </header>
 
-    <div id="view-home">
-      <div style="text-align:center;">
-        <img src="logo.png" alt="Grace & Truth Steward" class="hero-logo">
-      </div>
-      <p class="eyebrow">A stewardship planning aid</p>
+    <div id="view-home" class="hero">
+      <img src="logo.png" alt="Grace & Truth Steward" class="hero-logo">
+      <p class="ornament"><span></span></p>
       <h1>Give first. Then keep the house in order.</h1>
-      <p class="lede">One month at a time. The order does not change.</p><p style="color:var(--muted);margin-top:0.5rem;">Give first. Then name what is owed. Keep a reserve. Live on the remainder.</p>
-      <div style="max-width:36rem;margin:1.2rem 0;">
+      <p class="tagline">One month at a time. The order does not change.<br>Give first. Then name what is owed. Keep a reserve. Live on the remainder.</p>
+      <div style="max-width:36rem;margin:1.2rem auto;">
         <div style="display:flex;gap:0.5rem;">
-          <input type="text" id="home-search" placeholder="e.g. giving, debt, contentment…" style="flex:1;padding:0.7rem;border:1px solid var(--line);border-radius:0.5rem;">
-          <button class="btn solid" type="button" onclick="doHomeSearch()">Find</button>
+          <input type="text" id="home-search" placeholder="e.g. giving, debt, contentment…" style="flex:1;padding:0.7rem;border:1px solid var(--border);border-radius:0.5rem;background:var(--input-bg);">
+          <button class="btn" type="button" onclick="doHomeSearch()">Find</button>
         </div>
         <div id="home-results" style="margin-top:0.8rem;"></div>
       </div>
-      <div class="actions">
-        <button class="btn solid" type="button" id="open-plan">Start Here</button>
-        <button class="btn solid" type="button" id="open-toolkit">Toolkit</button>
-        <button class="btn solid" type="button" id="open-about">About</button>
+      <div class="btn-row">
+        <button class="btn" type="button" id="open-plan">Start Here</button>
+        <button class="btn" type="button" id="open-toolkit">Toolkit</button>
+        <button class="btn" type="button" id="open-about">About</button>
       </div>
-      <p class="hint stay">Entered numbers stay on your device. They are not uploaded. This is a planning aid, not financial, tax, or investment advice.</p>
+      <p class="tagline" style="margin-top:1.2rem;font-size:0.95rem;">Entered numbers stay on your device. They are not uploaded. This is a planning aid, not financial, tax, or investment advice.</p>
     </div>
 
     <div id="view-plan" class="hidden">
