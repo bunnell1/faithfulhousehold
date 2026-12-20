@@ -118,6 +118,12 @@ function closeTool() {
 
 function saveForm() {
   if (!currentTool) return;
+  if (currentTool === 'giving') {
+    saveGivingRows();
+    alert('Saved on this device.');
+    return;
+  }
+  if (!tools[currentTool].fields) return;
   tools[currentTool].fields.forEach(f => {
     const el = document.getElementById('f-' + f.id);
     if (el) localStorage.setItem('steward-' + currentTool + '-' + f.id, el.value);
@@ -127,6 +133,16 @@ function saveForm() {
 
 function downloadForm() {
   if (!currentTool) return;
+  if (currentTool === 'giving') {
+    const rows = JSON.parse(localStorage.getItem('steward-giving-rows') || '[]');
+    const data = { form: 'giving', rows: rows };
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'giving-plan.json';
+    a.click();
+    return;
+  }
   if (currentTool === 'debt') {
     const rows = JSON.parse(localStorage.getItem('steward-debt-rows') || '[]');
     const data = { form: 'debt', rows: rows };
