@@ -370,3 +370,21 @@ input, textarea { background: var(--input-bg); border: 1px solid var(--border); 
 .btn:hover { background: var(--accent-deep); color: white; }
 .btn.quiet { background: transparent; border: 1px solid var(--border); color: var(--accent); }
 .btn.quiet:hover { background: var(--accent); color: white; border-color: var(--accent); }
+
+/* Force white text on green buttons */
+.btn, .btn:hover, .btn:focus {
+  color: white !important;
+}
+.btn {
+  border: 1px solid var(--accent);
+}
+.btn.quiet {
+  background: transparent;
+  color: var(--accent) !important;
+  border: 1px solid var(--border);
+}
+.btn.quiet:hover {
+  background: var(--accent);
+  color: white !important;
+  border-color: var(--accent);
+}
