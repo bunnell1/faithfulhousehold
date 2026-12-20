@@ -408,3 +408,16 @@ input, textarea { background: var(--input-bg); border: 1px solid var(--border); 
   color: white;
   border-color: var(--accent);
 }
+
+/* Force form button text color */
+#form-view .btn,
+#form-view button.btn {
+  color: #1F4D3A !important;
+  background: transparent !important;
+  border: 1px solid #1F4D3A !important;
+}
+#form-view .btn:hover,
+#form-view button.btn:hover {
+  color: white !important;
+  background: #1F4D3A !important;
+}
