@@ -365,3 +365,8 @@ main, .wrap { max-width: 980px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
 input, textarea { background: var(--input-bg); border: 1px solid var(--border); border-radius: 8px; padding: 0.6rem; }
 .btn.solid { background: var(--accent); color: white; }
 .btn.quiet { background: transparent; border: 1px solid var(--border); color: var(--accent); }
+
+.btn { background: var(--accent); color: white; border: none; padding: 0.6rem 1rem; border-radius: 999px; cursor: pointer; font-family: inherit; font-size: 0.9rem; }
+.btn:hover { background: var(--accent-deep); }
+.btn.quiet { background: transparent; border: 1px solid var(--border); color: var(--accent); }
+.btn.quiet:hover { border-color: var(--gold); background: var(--hover); }
