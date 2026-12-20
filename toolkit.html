@@ -205,6 +205,11 @@ function clearForm() {
     renderBudgetForm();
     return;
   }
+  if (currentTool === 'giving') {
+    localStorage.removeItem('steward-giving-rows');
+    renderGivingForm();
+    return;
+  }
   tools[currentTool].fields.forEach(f => {
     const el = document.getElementById('f-' + f.id);
     if (el) el.value = '';
