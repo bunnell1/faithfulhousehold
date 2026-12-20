@@ -1,4 +1,7 @@
 :root {
+  --card: #FFFcf8;
+  --line: #E4DDD2;
+  --copper: #B08D57;
   --bg: #F7F3EC;
   --surface: #FFFcf8;
   --text: #1C1C1C;
@@ -352,3 +355,13 @@ html[data-theme="dark"] .verse-tip { background: #1E2420; color: #F4F1EA; }
 .verse-tip .vt-ref { font-weight: 650; color: var(--accent); font-size: .8rem; letter-spacing: .02em; margin-bottom: .25rem; }
 .verse-tip .vt-text { color: var(--text); }
 .verse-tip .vt-note { color: var(--muted); font-size: .75rem; margin-top: .35rem; }
+
+.module-list { display: grid; gap: 1rem; margin-top: 1.5rem; }
+.module-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.15rem 1.25rem; cursor: pointer; }
+.module-card:hover { border-color: var(--gold); }
+.module-card h3 { margin: 0 0 .35rem; font-size: 1.15rem; color: var(--accent); }
+.module-card p { margin: 0; color: var(--muted); font-size: .95rem; }
+main, .wrap { max-width: 980px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+input, textarea { background: var(--input-bg); border: 1px solid var(--border); border-radius: 8px; padding: 0.6rem; }
+.btn.solid { background: var(--accent); color: white; }
+.btn.quiet { background: transparent; border: 1px solid var(--border); color: var(--accent); }
