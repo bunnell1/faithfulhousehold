@@ -495,3 +495,20 @@ html[data-theme="dark"] input::placeholder,
 html[data-theme="dark"] textarea::placeholder {
   color: var(--muted) !important;
 }
+
+/* Force button contrast in dark mode */
+html[data-theme="dark"] button.btn,
+html[data-theme="dark"] button.btn.quiet,
+html[data-theme="dark"] .form-view button.btn,
+html[data-theme="dark"] .form-view button.btn.quiet {
+  background: #D7C4A3 !important;
+  color: #16382B !important;
+  border: 1px solid #D7C4A3 !important;
+}
+html[data-theme="dark"] button.btn:hover,
+html[data-theme="dark"] button.btn.quiet:hover,
+html[data-theme="dark"] .form-view button.btn:hover,
+html[data-theme="dark"] .form-view button.btn.quiet:hover {
+  background: #E8D9BE !important;
+  color: #0F241C !important;
+}
