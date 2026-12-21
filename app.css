@@ -610,3 +610,33 @@ html[data-theme="dark"] .form-view button.btn.quiet:hover {
   background: #E8D9BE !important;
   color: #0F241C !important;
 }
+
+/* Match Counsel button style */
+.form-view .btn,
+.form-view button.btn,
+.form-view button.btn.quiet {
+  background: var(--accent) !important;
+  color: white !important;
+  border: none !important;
+  border-radius: 999px !important;
+  padding: 0.72rem 1.15rem !important;
+}
+.form-view .btn:hover,
+.form-view button.btn:hover,
+.form-view button.btn.quiet:hover {
+  background: var(--accent-deep) !important;
+  color: white !important;
+}
+html[data-theme="dark"] .form-view .btn,
+html[data-theme="dark"] .form-view button.btn,
+html[data-theme="dark"] .form-view button.btn.quiet {
+  background: var(--accent) !important;
+  color: #16382B !important;
+  border: none !important;
+}
+html[data-theme="dark"] .form-view .btn:hover,
+html[data-theme="dark"] .form-view button.btn:hover,
+html[data-theme="dark"] .form-view button.btn.quiet:hover {
+  background: var(--accent-deep) !important;
+  color: #0F241C !important;
+}
