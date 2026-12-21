@@ -425,6 +425,12 @@ input, textarea { background: var(--input-bg); border: 1px solid var(--border); 
   background: transparent !important;
   border: 1px solid #1F4D3A !important;
 }
+html[data-theme="dark"] #form-view .btn,
+html[data-theme="dark"] #form-view button.btn {
+  background: #D7C4A3 !important;
+  color: #16382B !important;
+  border: none !important;
+}
 #form-view .btn:hover,
 #form-view button.btn:hover {
   color: white !important;
