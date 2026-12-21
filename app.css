@@ -421,3 +421,26 @@ input, textarea { background: var(--input-bg); border: 1px solid var(--border); 
   color: white !important;
   background: #1F4D3A !important;
 }
+
+/* Strategy/info boxes - ensure contrast in dark mode */
+html[data-theme="dark"] .form-view div[style*="background:var(--card)"] {
+  background: var(--surface) !important;
+  color: var(--text) !important;
+}
+html[data-theme="dark"] .form-view div[style*="background:var(--card)"] p,
+html[data-theme="dark"] .form-view div[style*="background:var(--card)"] h4 {
+  color: var(--text) !important;
+}
+html[data-theme="dark"] .form-view div[style*="background:var(--card)"] em {
+  color: var(--muted) !important;
+}
+
+/* Button text contrast in dark mode */
+html[data-theme="dark"] .btn,
+html[data-theme="dark"] .btn.quiet {
+  color: #16382B !important;
+}
+html[data-theme="dark"] .btn:hover,
+html[data-theme="dark"] .btn.quiet:hover {
+  color: #0F241C !important;
+}
