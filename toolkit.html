@@ -369,9 +369,7 @@ function renderBudgetForm() {
     <label>Notes</label>
     <textarea id="budget-notes" style="width:100%;min-height:60px;">${saved.notes || ''}</textarea>
     <div id="budget-projection" style="margin-top:1.5rem;"></div>
-    <div id="budget-checklist" style="margin-top:1.5rem;padding:1rem;border:1px solid var(--line);border-radius:0.5rem;display:block;">
-      <h4 style="margin:0 0 0.75rem;">This month</h4>
-      <div style="display:flex;align-items:center;gap:0.6rem;margin:0.5rem 0;"><input type="checkbox" id="check-give"><label for="check-give" style="margin:0;font-weight:normal;cursor:pointer;">Give named</label></div>
+    
       <div style="display:flex;align-items:center;gap:0.6rem;margin:0.5rem 0;"><input type="checkbox" id="check-owe"><label for="check-owe" style="margin:0;font-weight:normal;cursor:pointer;">Owe named</label></div>
       <div style="display:flex;align-items:center;gap:0.6rem;margin:0.5rem 0;"><input type="checkbox" id="check-keep"><label for="check-keep" style="margin:0;font-weight:normal;cursor:pointer;">Keep named</label></div>
       <div style="display:flex;align-items:center;gap:0.6rem;margin:0.5rem 0;"><input type="checkbox" id="check-invest"><label for="check-invest" style="margin:0;font-weight:normal;cursor:pointer;">Invest named</label></div>
