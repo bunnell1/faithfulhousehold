@@ -640,3 +640,14 @@ html[data-theme="dark"] .form-view button.btn.quiet:hover {
   background: var(--accent-deep) !important;
   color: #0F241C !important;
 }
+
+/* Updated 1797863626.7542968 */
+html[data-theme="dark"] .form-view .btn,
+html[data-theme="dark"] .form-view button.btn,
+html[data-theme="dark"] .form-view button.btn.quiet {
+  background: #D7C4A3 !important;
+  color: #16382B !important;
+  border: none !important;
+  border-radius: 999px !important;
+  padding: 0.72rem 1.15rem !important;
+}
