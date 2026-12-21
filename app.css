@@ -512,3 +512,22 @@ html[data-theme="dark"] .form-view button.btn.quiet:hover {
   background: #E8D9BE !important;
   color: #0F241C !important;
 }
+
+/* Dark mode module cards and scripture links */
+html[data-theme="dark"] .module-item,
+html[data-theme="dark"] .module-card,
+html[data-theme="dark"] .verse-link,
+html[data-theme="dark"] a[style*="background"] {
+  background: var(--surface) !important;
+  color: var(--text) !important;
+  border-color: var(--border) !important;
+}
+html[data-theme="dark"] .module-item h3,
+html[data-theme="dark"] .module-item span,
+html[data-theme="dark"] .module-card h3 {
+  color: var(--text) !important;
+}
+html[data-theme="dark"] .module-item p,
+html[data-theme="dark"] .module-card p {
+  color: var(--muted) !important;
+}
