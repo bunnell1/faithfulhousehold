@@ -580,3 +580,18 @@ html[data-theme="dark"] .form-view .btn.quiet:hover {
   background: #E8D9BE !important;
   color: #0F241C !important;
 }
+
+/* Force form button contrast */
+html[data-theme="dark"] .form-view .btn,
+html[data-theme="dark"] .form-view button.btn,
+html[data-theme="dark"] .form-view button.btn.quiet {
+  background: #D7C4A3 !important;
+  color: #16382B !important;
+  border: 1px solid #D7C4A3 !important;
+}
+html[data-theme="dark"] .form-view .btn:hover,
+html[data-theme="dark"] .form-view button.btn:hover,
+html[data-theme="dark"] .form-view button.btn.quiet:hover {
+  background: #E8D9BE !important;
+  color: #0F241C !important;
+}
