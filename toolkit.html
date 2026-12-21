@@ -371,21 +371,13 @@ function renderBudgetForm() {
     <div id="budget-projection" style="margin-top:1.5rem;"></div>
     <div id="budget-checklist" style="margin-top:1.5rem;padding:1rem;border:1px solid var(--line);border-radius:0.5rem;">
       <h4 style="margin:0 0 0.5rem;">This month</h4>
-      <label style="display:block;margin:0.3rem 0;"><input type="checkbox" id="check-give"> Give named</label>
-      <label style="display:block;margin:0.3rem 0;"><input type="checkbox" id="check-owe"> Owe named</label>
-      <label style="display:block;margin:0.3rem 0;"><input type="checkbox" id="check-keep"> Keep named</label>
-      <label style="display:block;margin:0.3rem 0;"><input type="checkbox" id="check-invest"> Invest named</label>
-      <label style="display:block;margin:0.3rem 0;"><input type="checkbox" id="check-live"> Living within the remainder</label>
+      <label style="display:flex;align-items:center;gap:0.5rem;margin:0.3rem 0;"><input type="checkbox" id="check-give"> Give named</label>
+      <label style="display:flex;align-items:center;gap:0.5rem;margin:0.3rem 0;"><input type="checkbox" id="check-owe"> Owe named</label>
+      <label style="display:flex;align-items:center;gap:0.5rem;margin:0.3rem 0;"><input type="checkbox" id="check-keep"> Keep named</label>
+      <label style="display:flex;align-items:center;gap:0.5rem;margin:0.3rem 0;"><input type="checkbox" id="check-invest"> Invest named</label>
+      <label style="display:flex;align-items:center;gap:0.5rem;margin:0.3rem 0;"><input type="checkbox" id="check-live"> Living within the remainder</label>
     </div>
-    <div style="margin-top:1.5rem;background:var(--card);border:1px solid var(--line);border-radius:0.75rem;padding:1rem;">
-      <h4 style="margin:0 0 0.5rem;">Investment Approaches</h4>
-      <p style="margin:0 0 0.5rem;font-size:0.9rem;"><strong>Target-date fund:</strong> One fund that automatically shifts from stocks to bonds as a chosen year approaches. Least decisions.</p>
-      <p style="margin:0 0 0.5rem;font-size:0.9rem;"><strong>Three-fund portfolio:</strong> Broad U.S. stock index, international stock index, and bond index in fixed percentages. Low cost, broad diversification.</p>
-      <p style="margin:0 0 0.5rem;font-size:0.9rem;"><strong>Index funds only:</strong> Low-cost funds that track the overall market. Avoids individual stock picking and speculation.</p>
-      <p style="margin:0 0 0.5rem;font-size:0.9rem;"><strong>Automatic monthly transfer:</strong> The same amount moves from checking to the investment account each month. Matches the Invest percentage in this budget.</p>
-      <p style="margin:0;font-size:0.8rem;color:var(--muted);"><em>This is a planning aid, not financial or investment advice. These are common approaches, not recommendations. Consult a qualified advisor for decisions about investing. What is invested is still the Lord's.</em></p>
-    </div>
-  `;
+    `;
   calculateBudget();
   updateChecklist();
 }
