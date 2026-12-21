@@ -20,8 +20,10 @@ label { display: block; font-weight: 600; margin-top: 1rem; }
 input, textarea { width: 100%; padding: .7rem; border: 1px solid var(--line); border-radius: .5rem; background: var(--paper); margin-top: .3rem; }
 textarea { min-height: 80px; }
 .actions { margin-top: 1.5rem; display: flex; gap: .5rem; flex-wrap: wrap; }
-.btn { padding: .6rem 1rem; border-radius: .5rem; border: 1px solid var(--olive); background: var(--olive); color: var(--paper); cursor: pointer; }
-.btn.quiet { background: transparent; color: var(--olive); }
+.btn { padding: .6rem 1rem; border-radius: 999px; border: none; background: var(--accent); color: white; cursor: pointer; }
+.btn.quiet { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+html[data-theme="dark"] .btn { background: #D7C4A3; color: #16382B; }
+html[data-theme="dark"] .btn.quiet { background: transparent; color: #D7C4A3; border: 1px solid #D7C4A3; }
 </style>
 </head>
 <body>
