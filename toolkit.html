@@ -371,11 +371,11 @@ function renderBudgetForm() {
     <div id="budget-projection" style="margin-top:1.5rem;"></div>
     <div id="budget-checklist" style="margin-top:1.5rem;padding:1rem;border:1px solid var(--line);border-radius:0.5rem;">
       <h4 style="margin:0 0 0.5rem;">This month</h4>
-      <label style="display:flex;align-items:center;gap:0.5rem;margin:0.3rem 0;"><input type="checkbox" id="check-give"> Give named</label>
-      <label style="display:flex;align-items:center;gap:0.5rem;margin:0.3rem 0;"><input type="checkbox" id="check-owe"> Owe named</label>
-      <label style="display:flex;align-items:center;gap:0.5rem;margin:0.3rem 0;"><input type="checkbox" id="check-keep"> Keep named</label>
-      <label style="display:flex;align-items:center;gap:0.5rem;margin:0.3rem 0;"><input type="checkbox" id="check-invest"> Invest named</label>
-      <label style="display:flex;align-items:center;gap:0.5rem;margin:0.3rem 0;"><input type="checkbox" id="check-live"> Living within the remainder</label>
+      <label style="display:flex;align-items:center;gap:0.5rem;margin:0.4rem 0;white-space:nowrap;"><input type="checkbox" id="check-give" style="flex-shrink:0;"> <span>Give named</span></label>
+      <label style="display:flex;align-items:center;gap:0.5rem;margin:0.4rem 0;white-space:nowrap;"><input type="checkbox" id="check-owe" style="flex-shrink:0;"> <span>Owe named</span></label>
+      <label style="display:flex;align-items:center;gap:0.5rem;margin:0.4rem 0;white-space:nowrap;"><input type="checkbox" id="check-keep" style="flex-shrink:0;"> <span>Keep named</span></label>
+      <label style="display:flex;align-items:center;gap:0.5rem;margin:0.4rem 0;white-space:nowrap;"><input type="checkbox" id="check-invest" style="flex-shrink:0;"> <span>Invest named</span></label>
+      <label style="display:flex;align-items:center;gap:0.5rem;margin:0.4rem 0;white-space:nowrap;"><input type="checkbox" id="check-live" style="flex-shrink:0;"> <span>Living within the remainder</span></label>
     </div>
     `;
   calculateBudget();
