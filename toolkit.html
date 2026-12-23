@@ -253,7 +253,7 @@ function renderStudentLoanForm() {
   const fields = document.getElementById('form-fields');
   const saved = JSON.parse(localStorage.getItem('steward-student-loan') || '{}');
   fields.innerHTML = `
-    <p style="color:var(--muted);font-size:0.95rem;margin-bottom:1rem;">Enter your student loan details. The table shows a simple projection of remaining balance over 12 months based on your payment.</p>
+    <p style="color:var(--muted);font-size:0.95rem;margin-bottom:1rem;">Enter your student loan details. The table shows a 12-month projection of remaining balance based on your payment (minimum plus any extra). Below the table is an estimated total months to payoff at that payment amount. Changing the extra amount shows how additional principal payments shorten the loan.</p>
     <label>Total balance</label>
     <input type="number" id="sl-balance" value="${saved.balance || ''}" style="width:100%;" oninput="calculateStudentLoan()">
     <label>Interest rate %</label>
