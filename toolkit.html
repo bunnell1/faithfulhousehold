@@ -55,6 +55,10 @@ html[data-theme="dark"] .btn.quiet { background: #D7C4A3 !important; color: #163
       <h3>Giving Plan</h3>
       <p>Name what is set apart this month and where it goes.</p>
     </div>
+    <div class="tool-card" onclick="openTool('student-loan')">
+      <h3>Student Loan Worksheet</h3>
+      <p>Balance, rate, minimum, and extra toward student loans.</p>
+    </div>
     <div class="tool-card" onclick="openTool('debt')">
       <h3>Debt Tracker</h3>
       <p>List balances, minimum payments, and extra toward the smallest.</p>
@@ -84,6 +88,16 @@ const tools = {
   giving: {
     title: "Giving Plan",
     custom: true
+  },
+  "student-loan": {
+    title: "Student Loan Worksheet",
+    fields: [
+      { id: "balance", label: "Total balance", type: "number" },
+      { id: "rate", label: "Interest rate %", type: "number" },
+      { id: "minimum", label: "Minimum monthly payment", type: "number" },
+      { id: "extra", label: "Extra amount this month", type: "number" },
+      { id: "notes", label: "Notes (forgiveness plans, refinance options, etc.)", type: "textarea" }
+    ]
   },
   debt: {
     title: "Debt Tracker",
