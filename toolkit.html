@@ -249,6 +249,59 @@ function clearForm() {
   });
 }
 
+function renderStudentLoanForm() {
+  const fields = document.getElementById('form-fields');
+  const saved = JSON.parse(localStorage.getItem('steward-student-loan') || '{}');
+  fields.innerHTML = `
+    <p style="color:var(--muted);font-size:0.95rem;margin-bottom:1rem;">Enter your student loan details. The table shows a simple projection of remaining balance over 12 months based on your payment.</p>
+    <label>Total balance</label>
+    <input type="number" id="sl-balance" value="${saved.balance || ''}" style="width:100%;" oninput="calculateStudentLoan()">
+    <label>Interest rate %</label>
+    <input type="number" id="sl-rate" value="${saved.rate || ''}" style="width:100%;" oninput="calculateStudentLoan()">
+    <label>Minimum monthly payment</label>
+    <input type="number" id="sl-minimum" value="${saved.minimum || ''}" style="width:100%;" oninput="calculateStudentLoan()">
+    <label>Extra amount this month</label>
+    <input type="number" id="sl-extra" value="${saved.extra || ''}" style="width:100%;" oninput="calculateStudentLoan()">
+    <label>Notes</label>
+    <textarea id="sl-notes" style="width:100%;min-height:60px;">${saved.notes || ''}</textarea>
+    <div id="sl-projection" style="margin-top:1.5rem;"></div>
+    <p style="font-size:0.8rem;color:var(--muted);margin-top:0.5rem;"><em>This is a planning aid, not financial advice. Projections are estimates and do not account for all factors. Consult a qualified advisor for decisions about student loans.</em></p>
+  `;
+  calculateStudentLoan();
+}
+
+function calculateStudentLoan() {
+  const balance = parseFloat(document.getElementById('sl-balance')?.value) || 0;
+  const rate = parseFloat(document.getElementById('sl-rate')?.value) || 0;
+  const minimum = parseFloat(document.getElementById('sl-minimum')?.value) || 0;
+  const extra = parseFloat(document.getElementById('sl-extra')?.value) || 0;
+  const notes = document.getElementById('sl-notes')?.value || '';
+  localStorage.setItem('steward-student-loan', JSON.stringify({ balance, rate, minimum, extra, notes }));
+  if (!balance || !minimum) {
+    document.getElementById('sl-projection').innerHTML = '';
+    return;
+  }
+  const monthlyRate = rate / 100 / 12;
+  const payment = minimum + extra;
+  let bal = balance;
+  let html = '<h4>12-Month Projection</h4><div style="overflow-x:auto;"><table style="border-collapse:collapse;font-size:0.85rem;"><thead><tr><th style="text-align:left;padding:0.3rem;">Month</th><th style="text-align:right;padding:0.3rem;">Payment</th><th style="text-align:right;padding:0.3rem;">Interest</th><th style="text-align:right;padding:0.3rem;">Principal</th><th style="text-align:right;padding:0.3rem;">Balance</th></tr></thead><tbody>';
+  for (let m = 1; m <= 12; m++) {
+    const interest = bal * monthlyRate;
+    const principal = Math.min(payment - interest, bal);
+    bal = Math.max(0, bal - principal);
+    html += `<tr><td style="padding:0.3rem;">${m}</td><td style="text-align:right;padding:0.3rem;">$${payment.toFixed(0)}</td><td style="text-align:right;padding:0.3rem;">$${interest.toFixed(0)}</td><td style="text-align:right;padding:0.3rem;">$${principal.toFixed(0)}</td><td style="text-align:right;padding:0.3rem;">$${bal.toFixed(0)}</td></tr>`;
+    if (bal <= 0) break;
+  }
+  html += '</tbody></table></div>';
+  if (bal > 0) {
+    const monthsLeft = Math.ceil(Math.log(payment / (payment - bal * monthlyRate)) / Math.log(1 + monthlyRate));
+    html += `<p style="margin-top:0.5rem;font-size:0.9rem;">Estimated months to payoff at this payment: ~${monthsLeft > 0 && monthsLeft < 600 ? monthsLeft : '—'}</p>`;
+  } else {
+    html += '<p style="margin-top:0.5rem;font-size:0.9rem;">Paid off within 12 months at this payment.</p>';
+  }
+  document.getElementById('sl-projection').innerHTML = html;
+}
+
 function renderDebtForm() {
   const fields = document.getElementById('form-fields');
   fields.innerHTML = `
@@ -470,6 +523,14 @@ openTool = function(id) {
     document.getElementById('form-view').classList.remove('hidden');
     document.getElementById('form-title').textContent = 'Debt Tracker';
     renderDebtForm();
+    return;
+  }
+  if (id === 'student-loan') {
+    currentTool = id;
+    document.getElementById('tool-list').classList.add('hidden');
+    document.getElementById('form-view').classList.remove('hidden');
+    document.getElementById('form-title').textContent = 'Student Loan Worksheet';
+    renderStudentLoanForm();
     return;
   }
   if (id === 'budget') {
