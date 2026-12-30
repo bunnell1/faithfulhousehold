@@ -208,6 +208,7 @@ function showModule(id) {
     <h3>This Week</h3>
     <ul>${homework}</ul>
     ${reading ? '<h3>For Further Reading</h3><ul>' + reading + '</ul>' : ''}
+    ${m.related && m.related.length ? '<h3>Related</h3><ul>' + m.related.map(r => '<li><a href="' + r.url + '" target="_blank">' + r.title + '</a></li>').join('') + '</ul>' : ''}
     <div style="margin-top:1.5rem;">
       <button class="btn quiet" onclick="backToList()">← Back</button>
       ${nextBtn}
