@@ -557,7 +557,7 @@ html[data-theme="dark"] div[style*="background:var(--card)"] em {
 html[data-theme="dark"] .verse-link,
 html[data-theme="dark"] span.verse-link {
   background: transparent !important;
-  color: var(--text) !important;
+  color: #1a1a1a !important;
   border: none !important;
   text-decoration: none !important;
 }
