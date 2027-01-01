@@ -645,41 +645,60 @@ function renderBareBonesForm() {
   const fields = document.getElementById('form-fields');
   const saved = JSON.parse(localStorage.getItem('steward-bare-bones') || '{}');
   fields.innerHTML = `
-    <p style="color:var(--muted);font-size:.95rem;margin-bottom:1rem;">List only the essentials. What remains after these is available for giving, extra debt payments, or a small reserve.</p>
+    <p style="color:var(--muted);font-size:.95rem;margin-bottom:1rem;">Enter take-home income and the essentials. The table shows monthly and yearly totals.</p>
+    <label>Take-home income (monthly)</label><input type="number" id="bb-income" value="${saved.income || ''}" step="0.01">
     <label>Food</label><input type="number" id="bb-food" value="${saved.food || ''}" step="0.01">
     <label>Housing / Rent</label><input type="number" id="bb-housing" value="${saved.housing || ''}" step="0.01">
     <label>Utilities</label><input type="number" id="bb-utilities" value="${saved.utilities || ''}" step="0.01">
     <label>Transportation</label><input type="number" id="bb-transport" value="${saved.transport || ''}" step="0.01">
     <label>Debt minimums</label><input type="number" id="bb-debt" value="${saved.debt || ''}" step="0.01">
     <label>Notes</label><textarea id="bb-notes">${saved.notes || ''}</textarea>
-    <div id="bb-total" style="margin-top:1.5rem;font-weight:600;"></div>
+    <div id="bb-projection" style="margin-top:1.5rem;"></div>
   `;
-  ['food','housing','utilities','transport','debt'].forEach(id => {
+  ['income','food','housing','utilities','transport','debt'].forEach(id => {
     document.getElementById('bb-' + id).addEventListener('input', calcBareBones);
   });
   calcBareBones();
 }
 
 function calcBareBones() {
+  const income = parseFloat(document.getElementById('bb-income').value) || 0;
   const food = parseFloat(document.getElementById('bb-food').value) || 0;
   const housing = parseFloat(document.getElementById('bb-housing').value) || 0;
   const utilities = parseFloat(document.getElementById('bb-utilities').value) || 0;
   const transport = parseFloat(document.getElementById('bb-transport').value) || 0;
   const debt = parseFloat(document.getElementById('bb-debt').value) || 0;
-  const total = food + housing + utilities + transport + debt;
-  document.getElementById('bb-total').textContent = 'Total essentials: $' + total.toFixed(2);
+  const expenses = food + housing + utilities + transport + debt;
+  const remaining = income - expenses;
+  const notes = document.getElementById('bb-notes').value;
+  localStorage.setItem('steward-bare-bones', JSON.stringify({ income, food, housing, utilities, transport, debt, notes }));
+  if (!income && !expenses) {
+    document.getElementById('bb-projection').innerHTML = '';
+    return;
+  }
+  let html = '<h4>12-Month Projection</h4><p style="font-size:0.85rem;color:var(--copper);margin:0 0 0.5rem;font-weight:600;">← Scroll right for all months and totals →</p><div style="overflow-x:auto;max-width:100%;"><table style="border-collapse:collapse;font-size:0.85rem;white-space:nowrap;"><thead><tr><th style="text-align:left;padding:0.3rem;">Category</th>';
+  for (let m = 1; m <= 12; m++) html += `<th style="text-align:right;padding:0.3rem;">Mo ${m}</th>`;
+  html += '<th style="text-align:right;padding:0.3rem;font-weight:700;">Total</th></tr></thead><tbody>';
+  const cats = [
+    { name: 'Income', val: income },
+    { name: 'Food', val: food },
+    { name: 'Housing', val: housing },
+    { name: 'Utilities', val: utilities },
+    { name: 'Transportation', val: transport },
+    { name: 'Debt minimums', val: debt },
+    { name: 'Remaining', val: remaining }
+  ];
+  cats.forEach(c => {
+    html += `<tr><td style="padding:0.3rem;">${c.name}</td>`;
+    for (let m = 0; m < 12; m++) html += `<td style="text-align:right;padding:0.3rem;">$${c.val.toFixed(0)}</td>`;
+    html += `<td style="text-align:right;padding:0.3rem;font-weight:700;">$${(c.val * 12).toFixed(0)}</td></tr>`;
+  });
+  html += '</tbody></table></div>';
+  document.getElementById('bb-projection').innerHTML = html;
 }
 
 function saveBareBones() {
-  const data = {
-    food: document.getElementById('bb-food').value,
-    housing: document.getElementById('bb-housing').value,
-    utilities: document.getElementById('bb-utilities').value,
-    transport: document.getElementById('bb-transport').value,
-    debt: document.getElementById('bb-debt').value,
-    notes: document.getElementById('bb-notes').value
-  };
-  localStorage.setItem('steward-bare-bones', JSON.stringify(data));
+  calcBareBones();
   alert('Saved on this device.');
 }
 </script>
@@ -814,41 +833,60 @@ function renderBareBonesForm() {
   const fields = document.getElementById('form-fields');
   const saved = JSON.parse(localStorage.getItem('steward-bare-bones') || '{}');
   fields.innerHTML = `
-    <p style="color:var(--muted);font-size:.95rem;margin-bottom:1rem;">List only the essentials. What remains after these is available for giving, extra debt payments, or a small reserve.</p>
+    <p style="color:var(--muted);font-size:.95rem;margin-bottom:1rem;">Enter take-home income and the essentials. The table shows monthly and yearly totals.</p>
+    <label>Take-home income (monthly)</label><input type="number" id="bb-income" value="${saved.income || ''}" step="0.01">
     <label>Food</label><input type="number" id="bb-food" value="${saved.food || ''}" step="0.01">
     <label>Housing / Rent</label><input type="number" id="bb-housing" value="${saved.housing || ''}" step="0.01">
     <label>Utilities</label><input type="number" id="bb-utilities" value="${saved.utilities || ''}" step="0.01">
     <label>Transportation</label><input type="number" id="bb-transport" value="${saved.transport || ''}" step="0.01">
     <label>Debt minimums</label><input type="number" id="bb-debt" value="${saved.debt || ''}" step="0.01">
     <label>Notes</label><textarea id="bb-notes">${saved.notes || ''}</textarea>
-    <div id="bb-total" style="margin-top:1.5rem;font-weight:600;"></div>
+    <div id="bb-projection" style="margin-top:1.5rem;"></div>
   `;
-  ['food','housing','utilities','transport','debt'].forEach(id => {
+  ['income','food','housing','utilities','transport','debt'].forEach(id => {
     document.getElementById('bb-' + id).addEventListener('input', calcBareBones);
   });
   calcBareBones();
 }
 
 function calcBareBones() {
+  const income = parseFloat(document.getElementById('bb-income').value) || 0;
   const food = parseFloat(document.getElementById('bb-food').value) || 0;
   const housing = parseFloat(document.getElementById('bb-housing').value) || 0;
   const utilities = parseFloat(document.getElementById('bb-utilities').value) || 0;
   const transport = parseFloat(document.getElementById('bb-transport').value) || 0;
   const debt = parseFloat(document.getElementById('bb-debt').value) || 0;
-  const total = food + housing + utilities + transport + debt;
-  document.getElementById('bb-total').textContent = 'Total essentials: $' + total.toFixed(2);
+  const expenses = food + housing + utilities + transport + debt;
+  const remaining = income - expenses;
+  const notes = document.getElementById('bb-notes').value;
+  localStorage.setItem('steward-bare-bones', JSON.stringify({ income, food, housing, utilities, transport, debt, notes }));
+  if (!income && !expenses) {
+    document.getElementById('bb-projection').innerHTML = '';
+    return;
+  }
+  let html = '<h4>12-Month Projection</h4><p style="font-size:0.85rem;color:var(--copper);margin:0 0 0.5rem;font-weight:600;">← Scroll right for all months and totals →</p><div style="overflow-x:auto;max-width:100%;"><table style="border-collapse:collapse;font-size:0.85rem;white-space:nowrap;"><thead><tr><th style="text-align:left;padding:0.3rem;">Category</th>';
+  for (let m = 1; m <= 12; m++) html += `<th style="text-align:right;padding:0.3rem;">Mo ${m}</th>`;
+  html += '<th style="text-align:right;padding:0.3rem;font-weight:700;">Total</th></tr></thead><tbody>';
+  const cats = [
+    { name: 'Income', val: income },
+    { name: 'Food', val: food },
+    { name: 'Housing', val: housing },
+    { name: 'Utilities', val: utilities },
+    { name: 'Transportation', val: transport },
+    { name: 'Debt minimums', val: debt },
+    { name: 'Remaining', val: remaining }
+  ];
+  cats.forEach(c => {
+    html += `<tr><td style="padding:0.3rem;">${c.name}</td>`;
+    for (let m = 0; m < 12; m++) html += `<td style="text-align:right;padding:0.3rem;">$${c.val.toFixed(0)}</td>`;
+    html += `<td style="text-align:right;padding:0.3rem;font-weight:700;">$${(c.val * 12).toFixed(0)}</td></tr>`;
+  });
+  html += '</tbody></table></div>';
+  document.getElementById('bb-projection').innerHTML = html;
 }
 
 function saveBareBones() {
-  const data = {
-    food: document.getElementById('bb-food').value,
-    housing: document.getElementById('bb-housing').value,
-    utilities: document.getElementById('bb-utilities').value,
-    transport: document.getElementById('bb-transport').value,
-    debt: document.getElementById('bb-debt').value,
-    notes: document.getElementById('bb-notes').value
-  };
-  localStorage.setItem('steward-bare-bones', JSON.stringify(data));
+  calcBareBones();
   alert('Saved on this device.');
 }
 </script>
